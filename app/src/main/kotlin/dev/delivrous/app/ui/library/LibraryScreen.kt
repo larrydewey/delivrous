@@ -64,6 +64,16 @@ fun LibraryScreen(viewModel: LibraryViewModel, onOpenSettings: () -> Unit, onAdd
             section(R.string.library_updating, "updating", state.updating) { UpdatingRow(it) }
             section(R.string.library_ready, "ready", state.ready) { ReadyRow(it, onUpdate = { viewModel.update(it.packageName) }) }
             section(R.string.library_up_to_date, "uptodate", state.upToDate) { UpToDateRow(it) }
+            if (state.isEmpty && state.query.isBlank()) {
+                item(key = "empty") {
+                    Text(
+                        stringResource(R.string.library_empty),
+                        Modifier.padding(20.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Tokens.colors.muted,
+                    )
+                }
+            }
             if (state.isEmpty && state.query.isNotBlank()) {
                 item(key = "nomatch") {
                     Text(

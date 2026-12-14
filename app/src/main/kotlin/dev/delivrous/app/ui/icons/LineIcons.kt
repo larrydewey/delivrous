@@ -49,4 +49,13 @@ object LineIcons {
     val Add = icon("add", "M12 5v14M5 12h14")
     val Back = icon("back", "M15 6l-6 6 6 6")
     val Close = icon("close", "M6 6l12 12M18 6L6 18")
+    val Qr = icon(
+        "qr",
+        rect(4f, 4f, 6f, 6f, 1f), rect(14f, 4f, 6f, 6f, 1f), rect(4f, 14f, 6f, 6f, 1f),
+        "M14 14h2v2M20 14v2M14 20h2M18 18h2v2",
+    )
+    val Lock = icon("lock", rect(5f, 11f, 14f, 9f, 2f), "M8 11V8a4 4 0 0 1 8 0v3")
+    val Check = icon("check", "M5 12.5l4.5 4.5L19 7")
+    val Shield = icon("shield", "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z", "M9 12l2 2 4-4")
+    val Warning = icon("warning", "M12 4l9 16H3z", "M12 10v4M12 17v.5")
 }

@@ -42,6 +42,7 @@
     <string name="library_version_change_spoken">%1$s to %2$s, from %3$s</string>
     <string name="library_version_source">%1$s · %2$s</string>
     <string name="library_add_app">Add app</string>
+    <string name="library_empty">No apps yet. Add your Gneist forge under Sources and pick apps from it, or tap Add app and paste a link.</string>
 
     <string name="step_downloading">Downloading</string>
     <string name="step_checking_sha256">Checking SHA-256</string>
@@ -49,6 +50,158 @@
     <string name="step_installing">Installing</string>
 
     <string name="placeholder_updates">The updates queue arrives in a later build.</string>
-    <string name="placeholder_sources">Sources arrive with the Gneist source in the next build.</string>
     <string name="placeholder_settings">Settings arrive in a later build.</string>
+    <!-- Sources -->
+    <string name="sources_title">Sources</string>
+    <string name="sources_add">Add source</string>
+    <string name="sources_your_forge">Your Gneist forge</string>
+    <string name="source_label_gneist">your Gneist forge</string>
+    <string name="sources_forge_hint">Public repos need nothing. For private ones, make a read-only token in Gneist Settings and scan its QR code here.</string>
+    <string name="sources_scan_token">Scan a read-only token</string>
+    <string name="sources_scan_token_detail">Releases only: it can\'t change anything on your forge.</string>
+    <string name="sources_token_row">Read-only token · added %1$s</string>
+    <string name="sources_token_remove">Remove</string>
+    <string name="sources_token_remove_spoken">Remove the read-only token for %1$s</string>
+    <string name="sources_apps_on_forge">Apps on this forge</string>
+    <string name="sources_following">Following</string>
+    <string name="sources_add_repo">Add</string>
+    <string name="sources_add_repo_spoken">Add %1$s</string>
+    <string name="sources_token_needed">Token needed</string>
+    <string name="sources_public">Public</string>
+    <string name="sources_private">Private</string>
+    <string name="sources_other">Other sources</string>
+    <string name="sources_empty">Add your Gneist forge to follow its releases. Public repos need no sign-in.</string>
+    <string name="sources_checking">Checking…</string>
+    <plurals name="sources_public_count">
+        <item quantity="one">%d public repo</item>
+        <item quantity="other">%d public repos</item>
+    </plurals>
+    <plurals name="sources_public_part">
+        <item quantity="one">%d public</item>
+        <item quantity="other">%d public</item>
+    </plurals>
+    <plurals name="sources_private_part">
+        <item quantity="one">%d private</item>
+        <item quantity="other">%d private</item>
+    </plurals>
+    <string name="sources_needs_newer">This forge needs a newer Gneist</string>
+    <string name="sources_needs_newer_detail">It runs Gneist %1$s, which has no public releases API yet. Update the forge, then come back.</string>
+    <string name="sources_unreachable">Can\'t reach this forge right now</string>
+    <string name="sources_token_refused">The read-only token was refused. It may have expired: make a new one in Gneist Settings and scan it.</string>
+    <string name="sources_remove_forge">Remove forge</string>
+    <string name="sources_remove_forge_spoken">Remove %1$s</string>
+    <plurals name="sources_in_use">
+        <item quantity="one">%d app still comes from this forge. Remove it first.</item>
+        <item quantity="other">%d apps still come from this forge. Remove them first.</item>
+    </plurals>
+
+    <string name="add_source_title">Add your Gneist forge</string>
+    <string name="add_source_field">Forge address</string>
+    <string name="add_source_example">For example git.example.com</string>
+    <string name="add_source_action">Add</string>
+    <string name="add_source_checking">Checking the forge…</string>
+    <string name="add_source_not_address">That isn\'t an https address.</string>
+    <string name="add_source_not_forge">No Gneist forge answered at that address.</string>
+    <string name="add_source_already">This forge is already added.</string>
+    <string name="add_source_offline">Can\'t reach that address. Check the connection and try again.</string>
+    <string name="cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+
+    <!-- Token scanner -->
+    <string name="scan_title">Scan a read-only token</string>
+    <string name="scan_for_forge">For %1$s</string>
+    <string name="scan_hint">In Gneist, open Settings, then Tokens, and make a \"Releases (read-only)\" token. Point the camera at its QR code.</string>
+    <string name="scan_camera_needed">Delivrous needs the camera to scan the code. Nothing is recorded or stored.</string>
+    <string name="scan_allow_camera">Allow camera</string>
+    <string name="scan_viewfinder">Camera viewfinder for the token\'s QR code</string>
+    <string name="scan_paste_title">Or paste it</string>
+    <string name="scan_paste_field">Token link</string>
+    <string name="scan_paste_example">delivrous://grant?forge=…&amp;token=…</string>
+    <string name="scan_use">Use this token</string>
+    <string name="scan_wrong_forge">This token is for %1$s, not for %2$s. Scan it from that forge\'s card under Sources.</string>
+    <string name="scan_checking">Checking the token with your forge…</string>
+    <string name="scan_stored">Token stored. Private repos on %1$s now show under Sources.</string>
+    <string name="scan_not_grant">That code isn\'t a Delivrous token. In Gneist, make a \"Releases (read-only)\" token and scan the code it shows.</string>
+    <string name="scan_bad_forge">The code names a forge that isn\'t an https address.</string>
+    <string name="scan_bad_token">The code has no usable token. Make a new one in Gneist and scan again.</string>
+    <string name="scan_refused">Your forge refused this token. It may have expired or been ended: make a new one.</string>
+    <string name="scan_needs_newer">This forge needs a newer Gneist to issue read-only tokens.</string>
+    <string name="scan_not_forge">No Gneist forge answered at the address in the code.</string>
+    <string name="scan_offline">Can\'t reach your forge. Check the connection and try again.</string>
+
+    <!-- Add an app -->
+    <string name="add_title">Add app</string>
+    <string name="add_link_field">Link to the app</string>
+    <string name="add_link_example">For example https://git.example.com/r/wren</string>
+    <string name="add_look_up">Look up</string>
+    <string name="add_looking_up">Looking up the app…</string>
+    <string name="add_not_recognised">Delivrous can\'t follow that link. Add the forge it\'s on under Sources first, then paste the link again.</string>
+    <string name="add_source_line_public">Gneist forge · public repository · no sign-in needed</string>
+    <string name="add_source_line_private">Gneist forge · private repository · read-only token</string>
+    <string name="add_version_line">Version %1$s · %2$s · Android %3$s+</string>
+    <string name="add_version_line_short">Version %1$s · %2$s</string>
+    <string name="add_released">Released %1$s</string>
+    <string name="add_signed_by">Signed by %1$s\'s key</string>
+    <string name="add_signed_by_unknown">Signed by a key with no name</string>
+    <string name="add_pinned_on_install">SHA-256 %1$s · pinned on install</string>
+    <string name="add_pinned_already">SHA-256 %1$s · same key as pinned</string>
+    <string name="add_digest_checked">Download checked against the release</string>
+    <string name="add_digest_checked_detail">The forge publishes a SHA-256 for every file</string>
+    <string name="add_build_picked">Build picked for this phone</string>
+    <string name="add_whats_new">What\'s new</string>
+    <string name="add_install">Install %1$s</string>
+    <string name="add_downloading">Downloading and checking…</string>
+    <string name="add_pick_build">Two builds fit this phone. Which one?</string>
+    <string name="add_recommended">Recommended</string>
+    <string name="add_installed">%1$s %2$s is installed. Delivrous will keep it up to date.</string>
+    <string name="add_open_library">Open library</string>
+
+    <!-- Problems -->
+    <string name="problem_title">%1$s wasn\'t installed</string>
+    <string name="problem_no_digest">This release doesn\'t publish a SHA-256 for its file, so Delivrous won\'t install it.</string>
+    <string name="problem_digest_mismatch">The download doesn\'t match the SHA-256 the release published. Nothing was installed.</string>
+    <string name="problem_download_failed">The download didn\'t finish. Delivrous will pick it up where it stopped next time.</string>
+    <string name="problem_too_large">The file is larger than the release said. Nothing was installed.</string>
+    <string name="problem_not_an_app">The release file isn\'t an app Delivrous can install.</string>
+    <string name="problem_bad_signature">The app\'s signature doesn\'t check out, so Delivrous can\'t tell who signed it. Nothing was installed.</string>
+    <string name="problem_no_build_for_cpu">No build in this release runs on this phone\'s processor.</string>
+    <string name="problem_needs_newer_android">This release needs a newer version of Android.</string>
+    <string name="problem_wrong_package">The release is a different app from the one you follow. Nothing was installed.</string>
+    <string name="problem_split_signer">One part of the app is signed by a different key from the rest. Nothing was installed.</string>
+    <string name="problem_downgrade">This release is older than the installed copy. Delivrous only goes back when you choose to.</string>
+    <string name="problem_needs_choice">This release offers new builds. Add the app again from its link to pick one.</string>
+    <string name="problem_no_release">There\'s no release to install yet.</string>
+    <string name="problem_not_found">The repository isn\'t there, or it\'s private and needs a read-only token.</string>
+    <string name="problem_needs_newer_gneist">This forge needs a newer Gneist.</string>
+    <string name="problem_token_refused">Your forge refused the read-only token. Make a new one in Gneist Settings and scan it under Sources.</string>
+    <string name="problem_rate_limited">The source asked Delivrous to slow down. It will try again later.</string>
+    <string name="problem_offline">Can\'t reach the source. Delivrous will try again later.</string>
+    <string name="problem_source_error">The source sent an answer Delivrous couldn\'t read.</string>
+    <string name="problem_no_pin">Delivrous has no signer pinned for this app, so it won\'t update it.</string>
+    <string name="problem_tampered">A file changed after it was checked. Nothing was installed.</string>
+    <string name="problem_android_cancelled">The install was cancelled.</string>
+    <string name="problem_android_blocked">Android blocked the install. Check that Delivrous may install apps.</string>
+    <string name="problem_android_conflict">Android refused the install: it conflicts with the copy on this phone.</string>
+    <string name="problem_android_storage">There isn\'t enough space on this phone.</string>
+    <string name="problem_android_failed">Android couldn\'t install the app.</string>
+    <string name="install_permission_title">Allow Delivrous to install apps</string>
+    <string name="install_permission_body">Android asks once. Turn on \"Allow from this source\" for Delivrous, then come back and try again.</string>
+    <string name="install_permission_open">Open settings</string>
+    <string name="updated_notice">%1$s updated to %2$s</string>
+
+    <!-- Signer stop (design/screens/SignerStop.dc.html) -->
+    <string name="signer_title">Signer changed</string>
+    <string name="signer_headline">%1$s %2$s is signed by a different key</string>
+    <string name="signer_body">Delivrous stopped before installing. Android won\'t put it over your current copy, and a changed key can mean someone tampered with the release.</string>
+    <string name="signer_installed">Installed %1$s</string>
+    <string name="signer_this_release">This release %1$s</string>
+    <string name="signer_key_of">%1$s\'s key</string>
+    <string name="signer_unseen">A key Delivrous hasn\'t seen</string>
+    <string name="signer_uninstall_note">If you changed your signing key on purpose, the only way across is to uninstall %1$s first, which deletes its data.</string>
+    <string name="signer_keep">Keep %1$s and skip this release</string>
+    <string name="signer_check">Check the release on your forge</string>
+    <string name="signer_uninstall">I changed the key: uninstall and reinstall</string>
+    <string name="signer_uninstalled">%1$s is uninstalled. Add it again from its link to pin the new key.</string>
 </resources>
