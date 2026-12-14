@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signer changed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF8F3; color: #151412; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 16px 8px 0">
+    <a href="Updates.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #151412"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+  </header>
+
+  <div style="padding: 8px 24px 0; display: flex; flex-direction: column; gap: 14px">
+    <div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 20px; background: #FDE2E2; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M12 8v5M12 16v.5"></path></svg></div>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 32px">Starjack 1.3.0 is signed by a different key</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #44403C">Delivrous stopped before installing. Android won't put it over your current copy, and a changed key can mean someone tampered with the release.</p>
+  </div>
+
+  <section aria-label="Key comparison" style="margin: 20px 16px 0; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E2DA; overflow: hidden">
+    <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #EFEAE2">
+      <span style="font-size: 12px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">Installed 1.2.0</span>
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"></path></svg>Larry Dewey's key</span>
+      <span style="font-size: 12px; color: #57534E; font-family: ui-monospace, monospace">4F:A2:6B:…:3D:91:0C</span>
+    </div>
+    <div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; background: #FFF7F7">
+      <span style="font-size: 12px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">This release 1.3.0</span>
+      <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: #B91C1C"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>A key Delivrous hasn't seen</span>
+      <span style="font-size: 12px; color: #57534E; font-family: ui-monospace, monospace">7C:19:E8:…:A0:E0:44</span>
+    </div>
+  </section>
+
+  <p style="margin: 16px 24px 0; font-size: 14px; line-height: 20px; color: #44403C">If you changed your signing key on purpose, the only way across is to uninstall Starjack first, which deletes its data.</p>
+
+  <div style="flex: 1"></div>
+
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <a href="AppPage.dc.html" style="height: 56px; border-radius: 28px; background: #151412; color: #FBF8F3; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">Keep 1.2.0 and skip this release</a>
+    <a href="Forge.dc.html" style="height: 52px; border-radius: 26px; border: 1px solid #D6D1C9; background: #FFFFFF; color: #151412; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px">Check the release on your forge</a>
+    <a href="AppPage.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">I changed the key: uninstall and reinstall</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adopt installed apps</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF8F3; color: #151412; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="padding: 28px 24px 0; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 13px; font-weight: 600; color: #C2410C">Welcome to Delivrous</span>
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 32px">You already have 6 apps from outside a store</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #44403C">4 match a source with the same signer as your copy, so updates will just work.</p>
+    <a href="Migrate.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 16px; background: #FFF4EA; border: 1px solid #F5C9A6; text-decoration: none; color: #151412">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+      <span style="flex: 1; font-size: 14px; font-weight: 600">Coming from Obtainium? Import your list</span>
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#151412" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"></path></svg>
+    </a>
+  </div>
+
+  <main style="flex: 1; overflow: hidden; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0 4px; font-size: 13px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">Matched</h2>
+    <div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E2DA; padding: 0 14px">
+      <sc-for list="{{ apps }}" as="a" hint-placeholder-count="4">
+        <label style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid #EFEAE2; cursor: pointer">
+          <input type="checkbox" checked="{{ a.on }}" onChange="{{ a.flip }}" style="width: 22px; height: 22px; accent-color: #C2410C; margin: 0">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">{{ a.name }}</span><span style="font-size: 12px; color: #57534E">{{ a.src }} · signer matches</span></span>
+        </label>
+      </sc-for>
+    </div>
+
+    <h2 style="margin: 6px 4px 0; font-size: 13px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">Need a look</h2>
+    <div style="border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E2DA; padding: 0 14px">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid #EFEAE2">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Starjack</span><span style="font-size: 12px; color: #B45309">On your forge, but signed by another key</span></span>
+        <a href="SignerStop.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 4px">Why?</a>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 58px">
+        <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 15px">Field Ready</span><span style="font-size: 12px; color: #57534E">No source found yet</span></span>
+        <a href="AddPreview.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: none; padding: 10px 4px">Add a source</a>
+      </div>
+    </div>
+  </main>
+
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 6px">
+    <a href="Main.dc.html" style="height: 56px; border-radius: 28px; background: #C2410C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">{{ cta }}</a>
+    <a href="Main.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Skip for now</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: {} }; }
+  renderVals() {
+    const list = [
+      { name: 'Wren', src: 'Your Gneist forge' },
+      { name: 'Cella', src: 'Your Gneist forge' },
+      { name: 'Gneist', src: 'Your Gneist forge' },
+      { name: 'Aegis Authenticator', src: 'GitHub' }
+    ];
+    const off = this.state.off;
+    const apps = list.map((a) => ({ ...a, on: !off[a.name],
+      flip: () => this.setState({ off: { ...off, [a.name]: !off[a.name] } }) }));
+    const n = apps.filter((a) => a.on).length;
+    return { apps, cta: n === 0 ? 'Continue' : ('Follow ' + n + (n === 1 ? ' app' : ' apps')) };
+  }
+}
+</script>
+</body>
+</html>

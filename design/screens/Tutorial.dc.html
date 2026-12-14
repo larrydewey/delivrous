@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First-run tutorial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF8F3; color: #151412; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 16px 12px 0 8px; height: 60px; box-sizing: border-box">
+    <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #151412; cursor: pointer"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+    <sc-if value="{{ noBack }}" hint-placeholder-val="{{ true }}"><span style="width: 44px"></span></sc-if>
+    <div aria-label="{{ stepLabel }}" style="display: flex; gap: 6px">
+      <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4"><span style="{{ d.style }}"></span></sc-for>
+    </div>
+    <a href="Adopt.dc.html" style="min-width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Skip</a>
+  </header>
+
+  <div aria-hidden="true" style="margin: 24px 24px 0; height: 280px; border-radius: 28px; background: #151412; display: flex; align-items: center; justify-content: center; overflow: hidden">
+    <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+      <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+        <rect x="16" y="28" width="96" height="36" rx="18" fill="#262420" stroke="#FB923C" stroke-width="1.5"></rect><text x="64" y="51" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FBF8F3">Gneist</text>
+        <rect x="16" y="92" width="96" height="36" rx="18" fill="#262420" stroke="#57534E" stroke-width="1.5"></rect><text x="64" y="115" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#D6D1C9">GitHub</text>
+        <rect x="16" y="156" width="96" height="36" rx="18" fill="#262420" stroke="#57534E" stroke-width="1.5"></rect><text x="64" y="179" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#D6D1C9">F-Droid repos</text>
+        <path d="M116 46C160 46 170 110 200 110M116 110H200M116 174C160 174 170 110 200 110" stroke="#FB923C" stroke-width="1.5" stroke-dasharray="4 5"></path>
+        <rect x="204" y="44" width="80" height="132" rx="16" fill="#FBF8F3"></rect>
+        <rect x="216" y="64" width="24" height="24" rx="7" fill="#DCE8D5"></rect><rect x="248" y="64" width="24" height="24" rx="7" fill="#1E3A5F"></rect>
+        <rect x="216" y="96" width="24" height="24" rx="7" fill="#C2410C"></rect><rect x="248" y="96" width="24" height="24" rx="7" fill="#3B2A55"></rect>
+      </svg>
+    </sc-if>
+    <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+      <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+        <path d="M150 24l64 26v52c0 40-28 72-64 86-36-14-64-46-64-86V50z" fill="#262420" stroke="#FB923C" stroke-width="2"></path>
+        <path d="M124 106l18 18 36-40" stroke="#BBF7D0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <text x="150" y="212" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#D6D1C9">SHA-256 ✓   signer ✓</text>
+      </svg>
+    </sc-if>
+    <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+      <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+        <rect x="40" y="36" width="220" height="56" rx="16" fill="#FBF8F3"></rect><rect x="54" y="50" width="28" height="28" rx="8" fill="#C2410C"></rect>
+        <text x="94" y="61" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#151412">Delivrous</text><text x="94" y="79" font-family="Inter, sans-serif" font-size="12" fill="#57534E">3 apps updated overnight</text>
+        <rect x="40" y="108" width="220" height="10" rx="5" fill="#3A3733"></rect><rect x="40" y="108" width="220" height="10" rx="5" fill="#FB923C"></rect>
+        <rect x="40" y="132" width="220" height="10" rx="5" fill="#3A3733"></rect><rect x="40" y="132" width="150" height="10" rx="5" fill="#FB923C"></rect>
+        <rect x="40" y="156" width="220" height="10" rx="5" fill="#3A3733"></rect><rect x="40" y="156" width="64" height="10" rx="5" fill="#FB923C"></rect>
+      </svg>
+    </sc-if>
+    <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+      <svg width="300" height="220" viewBox="0 0 300 220" fill="none">
+        <rect x="30" y="70" width="240" height="52" rx="16" fill="#FBF8F3" stroke="#FB923C" stroke-width="2"></rect>
+        <text x="50" y="101" font-family="Inter, sans-serif" font-size="13" fill="#57534E">git.example.com/r/delivrous</text>
+        <rect x="190" y="140" width="80" height="40" rx="20" fill="#C2410C"></rect><text x="230" y="165" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF">Add</text>
+        <circle cx="230" cy="168" r="18" stroke="#FBF8F3" stroke-width="2" stroke-dasharray="3 4"></circle>
+      </svg>
+    </sc-if>
+  </div>
+
+  <div style="padding: 28px 28px 0; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{ s0 }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Apps, straight from where they're made</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #44403C">Follow apps on your Gneist forge, GitHub, Codeberg, GitLab and F-Droid repos. No store and no account.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ s1 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Every install is checked</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #44403C">Each download must match its published SHA-256 and the signer Delivrous pinned. If either changes, it stops and tells you why.</p>
+      </div>
+    </sc-if>
+    <sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Updates take care of themselves</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #44403C">New versions install quietly in the background. You'll only hear from Delivrous when something needs you.</p>
+        <sc-if value="{{ alertsOn }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #15803D"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"></path></svg>Update alerts are on</span></sc-if>
+      </div>
+    </sc-if>
+    <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 28px; line-height: 34px">Try it: add your first app</h1>
+        <p style="margin: 0; font-size: 16px; line-height: 24px; color: #44403C">Share a release page from your browser, paste a link, or start with Delivrous itself so it keeps itself up to date.</p>
+        <sc-if value="{{ selfAdded }}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #15803D"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"></path></svg>Delivrous now updates itself</span></sc-if>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="flex: 1"></div>
+
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{ showNext }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ next }}" style="width: 100%; height: 56px; border: 0; border-radius: 28px; background: #C2410C; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer">{{ nextLabel }}</button>
+    </sc-if>
+    <sc-if value="{{ s2NotNow }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ advance }}" style="width: 100%; height: 44px; border: 0; background: transparent; color: #C2410C; font-weight: 600; font-size: 14px; cursor: pointer">Not now</button>
+    </sc-if>
+    <sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{ selfNotAdded }}" hint-placeholder-val="{{ true }}"><button onClick="{{ addSelf }}" style="width: 100%; height: 56px; border: 0; border-radius: 28px; background: #C2410C; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer">Follow Delivrous itself</button></sc-if>
+        <sc-if value="{{ selfAdded }}" hint-placeholder-val="{{ false }}"><a href="Adopt.dc.html" style="height: 56px; border-radius: 28px; background: #C2410C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">Continue</a></sc-if>
+        <a href="AddPreview.dc.html" style="height: 44px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; text-decoration: none">Paste a link instead</a>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 0, alerts: false, self: false }; }
+  renderVals() {
+    const { step, alerts, self } = this.state;
+    const dots = [0, 1, 2, 3].map((i) => ({ style: 'height:8px;border-radius:4px;display:block;width:' + (i === step ? 24 : 8) + 'px;background:' + (i === step ? '#C2410C' : '#D6D1C9') }));
+    const labels = ['Get started', 'Next', alerts ? 'Next' : 'Turn on update alerts', ''];
+    return {
+      dots, stepLabel: 'Step ' + (step + 1) + ' of 4',
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3,
+      canBack: step > 0, noBack: step === 0,
+      showNext: step < 3, nextLabel: labels[step],
+      s2NotNow: step === 2 && !alerts,
+      advance: () => this.setState({ step: Math.min(step + 1, 3) }),
+      alertsOn: alerts, selfAdded: self, selfNotAdded: !self,
+      next: () => {
+        if (step === 2 && !alerts) { this.setState({ alerts: true }); return; }
+        this.setState({ step: Math.min(step + 1, 3) });
+      },
+      back: () => this.setState({ step: Math.max(step - 1, 0) }),
+      addSelf: () => this.setState({ self: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

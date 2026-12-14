@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick a build</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #6B655E; font-family: Inter, sans-serif; color: #151412; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden">
+  <section aria-label="Choose a build" style="background: #FBF8F3; border-radius: 28px 28px 0 0; padding: 12px 20px 20px; display: flex; flex-direction: column; gap: 16px">
+    <div aria-hidden="true" style="width: 36px; height: 4px; border-radius: 2px; background: #C9C2B8; align-self: center"></div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Iron Frontier has two builds</h1>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #57534E">Both run on this phone. Pick one and Delivrous keeps using it for updates.</p>
+    </div>
+
+    <div role="radiogroup" aria-label="Build" style="display: flex; flex-direction: column; gap: 10px">
+      <sc-for list="{{ builds }}" as="b" hint-placeholder-count="2">
+        <button role="radio" aria-checked="{{ b.checked }}" onClick="{{ b.pick }}" style="{{ b.cardStyle }}">
+          <span style="{{ b.dotStyle }}"><span style="{{ b.innerDot }}"></span></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; text-align: left">
+            <span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 600; font-size: 16px">{{ b.name }}</span><sc-if value="{{ b.rec }}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; color: #7C2D12; background: #FCE3CF; padding: 2px 8px; border-radius: 10px">Recommended</span></sc-if></span>
+            <span style="font-size: 13px; color: #57534E">{{ b.detail }}</span>
+          </span>
+          <span style="font-size: 14px; font-weight: 600; color: #151412">{{ b.size }}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #E7E2DA">
+      <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; min-height: 60px; border-bottom: 1px solid #EFEAE2">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">{{ t.label }}</span><span style="font-size: 12px; color: #57534E">{{ t.help }}</span></span>
+          <button role="switch" aria-checked="{{ t.on }}" aria-label="{{ t.label }}" onClick="{{ t.flip }}" style="{{ t.track }}"><span style="{{ t.knob }}"></span></button>
+        </div>
+      </sc-for>
+    </div>
+
+    <a href="AppPage.dc.html" style="height: 56px; border-radius: 28px; background: #C2410C; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px">Install {{ chosenName }} build</a>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'full', beta: false, alerts: true, auto: true }; }
+  renderVals() {
+    const s = this.state;
+    const list = [
+      { id: 'full', name: 'Full', detail: 'HD textures and all levels', size: '210 MB', rec: true },
+      { id: 'lite', name: 'Lite', detail: 'Smaller textures, same game', size: '64 MB', rec: false }
+    ];
+    const builds = list.map((b) => {
+      const on = s.picked === b.id;
+      return { ...b, checked: on ? 'true' : 'false',
+        pick: () => this.setState({ picked: b.id }),
+        cardStyle: 'display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:14px 16px;border-radius:18px;cursor:pointer;color:#151412;background:' + (on ? '#FFF4EA' : '#FFFFFF') + ';border:' + (on ? '2px solid #C2410C' : '1px solid #E7E2DA'),
+        dotStyle: 'width:22px;height:22px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid ' + (on ? '#C2410C' : '#8A837A'),
+        innerDot: 'width:10px;height:10px;border-radius:5px;background:' + (on ? '#C2410C' : 'transparent') };
+    });
+    const sw = (key, label, help) => {
+      const on = !!s[key];
+      return { label, help, on: on ? 'true' : 'false', flip: () => this.setState({ [key]: !on }),
+        track: 'width:52px;height:32px;border-radius:16px;border:0;padding:0 4px;display:flex;align-items:center;cursor:pointer;justify-content:' + (on ? 'flex-end' : 'flex-start') + ';background:' + (on ? '#C2410C' : '#D6D1C9'),
+        knob: 'width:24px;height:24px;border-radius:12px;background:#FFFFFF;display:block' };
+    };
+    const toggles = [
+      sw('beta', 'Beta builds', 'Offer pre-releases too'),
+      sw('alerts', 'Tell me about new versions', 'One grouped notification'),
+      sw('auto', 'Update automatically', 'Installs quietly when Android allows')
+    ];
+    const chosen = list.find((b) => b.id === s.picked);
+    return { builds, toggles, chosenName: chosen ? chosen.name : 'Full' };
+  }
+}
+</script>
+</body>
+</html>

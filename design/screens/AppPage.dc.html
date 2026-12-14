@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wren app page</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#C2410C}a:hover{color:#9A3412}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF8F3; color: #151412; font-family: Inter, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <header style="display: flex; align-items: center; justify-content: space-between; padding: 16px 8px 0">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #151412"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"></path></svg></a>
+    <button aria-label="More options" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #151412"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button>
+  </header>
+
+  <div style="padding: 4px 20px 0; display: flex; gap: 16px; align-items: center">
+    <div aria-hidden="true" style="width: 72px; height: 72px; border-radius: 20px; background: #DCE8D5; color: #2F4A24; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px">W</div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">Wren</h1>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #15803D; font-weight: 500"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"></path></svg>0.5.0 installed · up to date</span>
+    </div>
+  </div>
+
+  <div style="padding: 16px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+    <button style="height: 48px; border: 0; border-radius: 24px; background: #C2410C; color: #FFFFFF; font-weight: 600; font-size: 15px">Open</button>
+    <button style="height: 48px; border: 1px solid #D6D1C9; border-radius: 24px; background: #FFFFFF; color: #151412; font-weight: 600; font-size: 14px">Check now</button>
+    <button style="height: 48px; border: 1px solid #D6D1C9; border-radius: 24px; background: #FFFFFF; color: #151412; font-weight: 600; font-size: 14px">Hold</button>
+  </div>
+
+  <section style="margin: 18px 16px 0; padding: 4px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E2DA">
+    <h2 style="margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">Trust</h2>
+    <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFEAE2">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" style="flex: none"><path d="M12 3l7 3v6c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Signed by Larry Dewey's key</span><span style="font-size: 12px; color: #57534E">Pinned 11 Dec · same key on every version</span></div>
+    </div>
+    <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #EFEAE2">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="1.8" stroke-linecap="round" style="flex: none"><rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M8 12l3 3 5-6"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Last download matched its SHA-256</span><span style="font-size: 12px; color: #57534E; font-family: ui-monospace, monospace">e3b0c442…b855 · 0.5.0</span></div>
+    </div>
+    <div style="display: flex; gap: 12px; padding: 10px 0 12px">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#57534E" stroke-width="1.8" stroke-linecap="round" style="flex: none"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">Your Gneist forge</span><span style="font-size: 12px; color: #57534E">git.example.com/r/wren · arm64 build · stable only</span></div>
+    </div>
+  </section>
+
+  <section style="margin: 16px 16px 0; padding: 4px 16px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E2DA">
+    <h2 style="margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: #57534E; letter-spacing: 0.4px; text-transform: uppercase">Versions</h2>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #EFEAE2">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">0.5.0</span><span style="font-size: 12px; color: #57534E">2 days ago · installed</span></div>
+      <span style="font-size: 12px; font-weight: 600; color: #15803D; background: #E3F1E6; padding: 4px 10px; border-radius: 10px">Current</span>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid #EFEAE2">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">0.4.0</span><span style="font-size: 12px; color: #57534E">3 weeks ago</span></div>
+      <button style="height: 36px; padding: 0 12px; border: 0; background: transparent; color: #C2410C; font-weight: 600; font-size: 14px">Reinstall</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 52px">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500">0.3.2</span><span style="font-size: 12px; color: #57534E">5 weeks ago</span></div>
+      <button style="height: 36px; padding: 0 12px; border: 0; background: transparent; color: #C2410C; font-weight: 600; font-size: 14px">Reinstall</button>
+    </div>
+  </section>
+
+  <div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 20px; min-height: 52px; padding: 0 8px 0 16px; border-radius: 14px; background: #151412; color: #FBF8F3; display: flex; align-items: center; justify-content: space-between; font-size: 14px">
+    <span>Wren installed and verified</span>
+    <button style="height: 40px; padding: 0 12px; border: 0; background: transparent; color: #FB923C; font-weight: 600; font-size: 14px">Open</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
