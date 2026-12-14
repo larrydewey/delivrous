@@ -1,6 +1,7 @@
 package dev.delivrous.engine.work
 
 import dev.delivrous.core.model.Asset
+import dev.delivrous.core.model.CertDigest
 import dev.delivrous.core.model.DeviceProfile
 import dev.delivrous.core.model.InstalledPackage
 import dev.delivrous.core.model.Pin
@@ -47,6 +48,12 @@ sealed interface Stop {
     data class BadSignature(val fileName: String) : Stop
 
     data class Splits(val reason: SplitChoice.Reason) : Stop
+
+    /**
+     * The source stated who signs this build (a signed F-Droid index does) and
+     * the APK is signed by someone else: not the file the source vouched for.
+     */
+    data class NotStatedSigner(val stated: CertDigest, val found: List<CertDigest>) : Stop
 
     data class Refused(val refusal: Refusal) : Stop
 }
@@ -127,6 +134,10 @@ class InstallPipeline(
                 is SplitChoice.Picked -> s.all.map { info -> apks.first { it.info === info } }
             }
             val base = picked.first()
+            val stated = asset.hints.signer
+            if (stated != null && base.signers.none { it.digest == stated }) {
+                return@withContext Prepare.Stopped(Stop.NotStatedSigner(stated, base.signers.map { it.digest }))
+            }
             Prepare.Ready(
                 PreparedPackage(
                     packageName = base.info.packageName,

@@ -77,6 +77,19 @@ class InstallPipelineTest {
         assertEquals("Larry Dewey", r.pkg.signers.single().commonName)
     }
 
+    @Test fun `a build signed by someone other than the index states is refused`() = runTest {
+        val apk = TestApks.apk(tmp.newFolder(), "wren.apk", key = TestKeys.named("Someone Else"))
+        val asset = serve(apk).let { it.copy(hints = it.hints.copy(signer = digest(larry))) }
+        val r = pipeline.prepare(asset) as Prepare.Stopped
+        assertEquals(digest(larry), (r.stop as Stop.NotStatedSigner).stated)
+    }
+
+    @Test fun `a build signed as the index states is ready`() = runTest {
+        val apk = TestApks.apk(tmp.newFolder(), "wren.apk")
+        val asset = serve(apk).let { it.copy(hints = it.hints.copy(signer = digest(larry))) }
+        assertTrue(pipeline.prepare(asset) is Prepare.Ready)
+    }
+
     @Test fun `a signer other than the pin is refused before Android sees it`() = runTest {
         val apk = TestApks.apk(tmp.newFolder(), "wren.apk", key = TestKeys.named("Someone Else"))
         val ready = pipeline.prepare(serve(apk)) as Prepare.Ready
