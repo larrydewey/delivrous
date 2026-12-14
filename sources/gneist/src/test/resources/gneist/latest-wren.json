@@ -1,0 +1,4 @@
+{"repo":"wren","tag":"v0.5.0","title":"0.5.0","notes":"Reminders for expiry dates now repeat until dismissed.","prerelease":false,"created":1797100000,
+ "files":[{"name":"wren-0.5.0-arm64-v8a.apk","digest":"4fa26b00000000000000000000000000000000000000000000000000003d910c","size":10276044},
+          {"name":"wren-0.5.0-x86_64.apk","digest":"2222222222222222222222222222222222222222222222222222222222222222","size":10500000},
+          {"name":"SHA256SUMS","digest":"3333333333333333333333333333333333333333333333333333333333333333","size":180}]}

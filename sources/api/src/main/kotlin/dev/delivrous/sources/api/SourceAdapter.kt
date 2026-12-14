@@ -68,6 +68,25 @@ interface SourceAdapter {
 
     /** The newest release, sending [etag] so an unchanged answer costs a 304. */
     suspend fun latest(ref: AppRef, includeBeta: Boolean, etag: String?): LatestCheck
+
+    /** The release's page on the source's website, for the user to look at in a browser. */
+    fun releasePage(ref: AppRef, tag: String): String? = null
+
+    /** The apps a source offers, for browsing a forge or repository the user added. */
+    suspend fun browse(source: Source): List<AppSummary> = throw SourceException.Unsupported("browsing")
+}
+
+/**
+ * Whether the user stored a token for a source. Adapters use it to pick a
+ * source's private routes; they never see the token itself, which the HTTP
+ * client adds to requests for that source only.
+ */
+fun interface TokenPresence {
+    suspend fun hasToken(source: Source): Boolean
+
+    companion object {
+        val NONE = TokenPresence { false }
+    }
 }
 
 /** Finds the adapter for a source kind or a pasted link. */
