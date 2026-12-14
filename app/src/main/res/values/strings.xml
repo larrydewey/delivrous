@@ -195,6 +195,7 @@
     <string name="add_suggest_failed">Couldn\'t add %1$s. Check the connection and try again.</string>
     <string name="add_version_line">Version %1$s · %2$s · Android %3$s+</string>
     <string name="add_version_line_short">Version %1$s · %2$s</string>
+    <string name="add_version_only">Version %1$s</string>
     <string name="add_released">Released %1$s</string>
     <string name="add_signed_by">Signed by %1$s\'s key</string>
     <string name="add_signed_by_unknown">Signed by a key with no name</string>
@@ -202,6 +203,9 @@
     <string name="add_pinned_already">SHA-256 %1$s · same key as pinned</string>
     <string name="add_digest_checked">Download checked against the release</string>
     <string name="add_digest_checked_detail">The forge publishes a SHA-256 for every file</string>
+    <string name="add_digest_checked_release">The release publishes the file\'s SHA-256</string>
+    <string name="add_digest_checked_index">Download checked against the signed index</string>
+    <string name="add_digest_checked_index_detail">The index names the file\'s SHA-256 and is signed by the repository\'s key</string>
     <string name="add_build_picked">Build picked for this phone</string>
     <string name="add_whats_new">What\'s new</string>
     <string name="add_install">Install %1$s</string>

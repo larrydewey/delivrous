@@ -76,7 +76,9 @@ fun AddAppScreen(viewModel: AddAppViewModel, onBack: () -> Unit, onDone: () -> U
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { viewModel.lookUp() }),
         )
-        if (state.phase is AddPhase.Idle || state.phase is AddPhase.NotRecognised) {
+        // With a source to add, that is the one next step: no second button.
+        val phase = state.phase
+        if (phase is AddPhase.Idle || (phase is AddPhase.NotRecognised && phase.suggest == null)) {
             Button(
                 onClick = viewModel::lookUp,
                 enabled = state.link.isNotBlank(),
@@ -224,7 +226,11 @@ private fun Header(found: Found, ready: AddPhase.Ready?) {
                 if (ready != null && size != null) {
                     stringResource(R.string.add_version_line, r.versionName, Formatter.formatShortFileSize(context, size), androidVersion(ready.pkg.minSdk))
                 } else {
-                    stringResource(R.string.add_version_line_short, r.versionName, r.tag)
+                    if (r.tag.removePrefix("v").removePrefix("V") == r.versionName) {
+                        stringResource(R.string.add_version_only, r.versionName)
+                    } else {
+                        stringResource(R.string.add_version_line_short, r.versionName, r.tag)
+                    }
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = c.muted,
@@ -259,7 +265,11 @@ private fun Preview(p: AddPhase.Ready, installing: Pair<Float, Step>?, onInstall
                 stringResource(if (p.alreadyPinned) R.string.add_pinned_already else R.string.add_pinned_on_install, it.digest.shortFingerprint())
             },
         )
-        TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_detail))
+        when (p.found.ref.source.kind) {
+            SourceKind.FDROID -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked_index), stringResource(R.string.add_digest_checked_index_detail))
+            SourceKind.GNEIST -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_detail))
+            else -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_release))
+        }
         TrustRow(LineIcons.Apps, stringResource(R.string.add_build_picked), p.asset.name)
     }
     if (p.found.release.notes.isNotBlank()) {
