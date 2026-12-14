@@ -11,6 +11,7 @@ import dev.delivrous.sources.api.LatestCheck
 import dev.delivrous.sources.api.Origins
 import dev.delivrous.sources.api.SourceAdapter
 import dev.delivrous.sources.api.SourceException
+import dev.delivrous.sources.api.TokenCheck
 import dev.delivrous.sources.api.TokenPresence
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,9 +34,6 @@ data class GneistForge(
     /** Whether the forge can issue read-only release tokens. */
     val releasesRead: Boolean,
 )
-
-/** The outcome of checking a scanned token with the forge. */
-enum class TokenCheck { OK, REFUSED }
 
 /**
  * Gneist forges. Public repositories are read anonymously through
@@ -146,6 +144,9 @@ class GneistAdapter(
         val all = releases(ref, includeBeta = true)
         return if (all.none { !it.isBeta }) LatestCheck.NoRelease else throw SourceException.BadResponse("latest release missing")
     }
+
+    /** The token routes: a scanned read-only token goes to this forge's `/api/v1/` and nowhere else. */
+    override fun tokenScope(source: Source): String? = Origins.parse(source.baseUrl)?.let { "$it/api/v1/" }
 
     private fun releasesUrl(ref: AppRef, private: Boolean): HttpUrl =
         if (private) api(ref.source, "repos", ref.path, "releases") else api(ref.source, "public", "repos", ref.path, "releases")

@@ -45,6 +45,13 @@ sealed class SourceException(message: String) : Exception(message) {
     /** The forge is too old for the API Delivrous needs, for example a Gneist without the public releases API. */
     class Unsupported(val detail: String) : SourceException("unsupported: $detail")
 
+    /**
+     * A signed index failed its check: not signed by the key pinned when the
+     * repository was added, older than one already seen, or not matching the
+     * digest its signed entry names. Nothing from it is used.
+     */
+    class Untrusted(val detail: String) : SourceException("untrusted index: $detail")
+
     /** The source answered with something Delivrous could not read. */
     class BadResponse(val detail: String) : SourceException("bad response: $detail")
 }
@@ -74,6 +81,27 @@ interface SourceAdapter {
 
     /** The apps a source offers, for browsing a forge or repository the user added. */
     suspend fun browse(source: Source): List<AppSummary> = throw SourceException.Unsupported("browsing")
+
+    /**
+     * Fills in what a release list leaves out, such as SHA-256 digests from a
+     * checksum file published with the release. [latest] returns releases
+     * already completed; call this before installing one taken from [releases].
+     */
+    suspend fun complete(ref: AppRef, release: Release): Release = release
+
+    /**
+     * The hosts requests for [source] may reach, redirects included: the
+     * source's own host, plus for example the download hosts a forge sends
+     * release files from. The host guard allows these and nothing else.
+     */
+    fun hosts(source: Source): Set<String> = setOfNotNull(Origins.hostOf(source.baseUrl))
+
+    /**
+     * The URL prefix of [source]'s API, where a token the user stored for the
+     * source is sent; null when the source takes no token. The token is never
+     * sent anywhere else, redirects included.
+     */
+    fun tokenScope(source: Source): String? = null
 }
 
 /**
@@ -88,6 +116,9 @@ fun interface TokenPresence {
         val NONE = TokenPresence { false }
     }
 }
+
+/** The outcome of checking a token the user scanned or pasted, before it is stored. */
+enum class TokenCheck { OK, REFUSED }
 
 /** Finds the adapter for a source kind or a pasted link. */
 class SourceRegistry(private val adapters: List<SourceAdapter>) {

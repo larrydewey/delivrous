@@ -1,0 +1,14 @@
+{"repo":{"name":{"en-US":"Delivrous Test Repo"},"address":"https://repo.example.com/fdroid/repo","timestamp":1797000000000,"description":{"en-US":"Not used."}},
+"packages":{
+"dev.example.wren":{"metadata":{"name":{"de":"Zaunkönig","en-US":"Wren"},"summary":{"en-US":"A small bird."},"description":{"en-US":"Long text that Delivrous skips."},"added":1700000000000},
+ "versions":{
+  "a1":{"added":1796000000000,"file":{"name":"/dev.example.wren_1201.apk","sha256":"1111111111111111111111111111111111111111111111111111111111111111","size":1000},"manifest":{"versionName":"1.2.0","versionCode":1201,"usesSdk":{"minSdkVersion":26,"targetSdkVersion":36},"nativecode":["arm64-v8a"],"signer":{"sha256":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]},"usesPermission":[{"name":"android.permission.INTERNET"}]}},
+  "a2":{"added":1796000000000,"file":{"name":"/dev.example.wren_1204.apk","sha256":"2222222222222222222222222222222222222222222222222222222222222222","size":1100},"manifest":{"versionName":"1.2.0","versionCode":1204,"usesSdk":{"minSdkVersion":26},"nativecode":["x86_64"],"signer":{"sha256":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}}},
+  "a3":{"added":1790000000000,"file":{"name":"/dev.example.wren_1100.apk","sha256":"3333333333333333333333333333333333333333333333333333333333333333","size":900},"manifest":{"versionName":"1.1.0","versionCode":1100,"usesSdk":{"minSdkVersion":24},"signer":{"sha256":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}}},
+  "a4":{"added":1796500000000,"file":{"name":"/dev.example.wren_1300.apk","sha256":"4444444444444444444444444444444444444444444444444444444444444444","size":1200},"manifest":{"versionName":"1.3.0-beta1","versionCode":1300,"usesSdk":{"minSdkVersion":26},"signer":{"sha256":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]}},"releaseChannels":["Beta"]}
+ }},
+"dev.example.cella":{"metadata":{"name":{"en-US":"Cella"}},
+ "versions":{"b1":{"added":1795000000000,"file":{"name":"/dev.example.cella_8.apk","sha256":"5555555555555555555555555555555555555555555555555555555555555555"},"manifest":{"versionName":"0.8.0","versionCode":8,"signer":{"sha256":["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]}}}}},
+"dev.example.sneaky":{"metadata":{"name":{"en-US":"Sneaky"}},
+ "versions":{"c1":{"added":1795000000000,"file":{"name":"/../../etc/passwd","sha256":"6666666666666666666666666666666666666666666666666666666666666666"},"manifest":{"versionName":"1.0","versionCode":1}}}}
+}}

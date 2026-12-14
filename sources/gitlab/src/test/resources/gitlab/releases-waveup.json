@@ -1,0 +1,109 @@
+[
+ {
+  "tag_name": "v4.0.0",
+  "name": "Version 3.2.40 (145)",
+  "description": "Download [wave-up-standard-release-3.2.40.apk](/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk)\n\nChangelog [145.txt](fastlane/metadata/android/en-US/changelogs/145.txt)",
+  "released_at": "2027-06-01T00:00:00.000Z",
+  "created_at": "2026-09-28T08:34:04.752Z",
+  "upcoming_release": true,
+  "assets": {
+   "count": 5,
+   "links": [
+    {
+     "id": 13276612,
+     "name": "wave-up-standard-release-3.2.40.apk",
+     "url": "https://gitlab.com/-/project/747995/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.2.40/downloads/wave-up-standard-release-3.2.40.apk",
+     "link_type": "package"
+    }
+   ]
+  }
+ },
+ {
+  "tag_name": "v3.3.0-beta.1",
+  "name": "Version 3.2.40 (145)",
+  "description": "Download [wave-up-standard-release-3.2.40.apk](/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk)\n\nChangelog [145.txt](fastlane/metadata/android/en-US/changelogs/145.txt)",
+  "released_at": "2026-12-10T08:00:00.000Z",
+  "created_at": "2026-09-28T08:34:04.752Z",
+  "upcoming_release": false,
+  "assets": {
+   "count": 5,
+   "links": [
+    {
+     "id": 13276612,
+     "name": "wave-up-standard-release-3.2.40.apk",
+     "url": "https://gitlab.com/-/project/747995/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.3.0-beta.1/downloads/wave-up-standard-release-3.2.40.apk",
+     "link_type": "package"
+    },
+    {
+     "id": 1,
+     "name": "mirror.apk",
+     "url": "https://example.org/mirror.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.3.0-beta.1/downloads/mirror.apk",
+     "link_type": "package"
+    }
+   ]
+  }
+ },
+ {
+  "tag_name": "v3.2.40",
+  "name": "Version 3.2.40 (145)",
+  "description": "Download [wave-up-standard-release-3.2.40.apk](/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk)\n\nChangelog [145.txt](fastlane/metadata/android/en-US/changelogs/145.txt)",
+  "released_at": "2026-09-28T08:34:04.752Z",
+  "created_at": "2026-09-28T08:34:04.752Z",
+  "upcoming_release": false,
+  "assets": {
+   "count": 5,
+   "links": [
+    {
+     "id": 13276612,
+     "name": "wave-up-standard-release-3.2.40.apk",
+     "url": "https://gitlab.com/-/project/747995/uploads/eb91a83f2a0c093f7e61de7cace5b209/wave-up-standard-release-3.2.40.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.2.40/downloads/wave-up-standard-release-3.2.40.apk",
+     "link_type": "package"
+    }
+   ]
+  }
+ },
+ {
+  "tag_name": "v3.2.38",
+  "name": "Version 3.2.38 (143)",
+  "description": "Download [wave-up-standard-release-3.2.38.apk](/uploads/fa6616d0d8ca0e8a564ef68717cc5263/wave-up-standard-release-3.2.38.apk)\n\nChangelog [143.txt](fastlane/metadata/android/en-US/changelogs/143.txt)",
+  "released_at": "2026-09-13T21:16:03.883Z",
+  "created_at": "2026-09-13T21:16:03.883Z",
+  "upcoming_release": false,
+  "assets": {
+   "count": 5,
+   "links": [
+    {
+     "id": 12966753,
+     "name": "wave-up-standard-release-3.2.38.apk",
+     "url": "https://gitlab.com/-/project/747995/uploads/fa6616d0d8ca0e8a564ef68717cc5263/wave-up-standard-release-3.2.38.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.2.38/downloads/wave-up-standard-release-3.2.38.apk",
+     "link_type": "package"
+    }
+   ]
+  }
+ },
+ {
+  "tag_name": "v3.2.37",
+  "name": "Version 3.2.37 (142)",
+  "description": "Download [wave-up-standard-release-3.2.37.apk](/uploads/9b146ac2be201622573d15d030f0d728/wave-up-standard-release-3.2.37.apk)\n\nChangelog [142.txt](fastlane/metadata/android/en-US/changelogs/142.txt)",
+  "released_at": "2026-09-12T20:03:37.508Z",
+  "created_at": "2026-09-12T20:03:37.508Z",
+  "upcoming_release": false,
+  "assets": {
+   "count": 5,
+   "links": [
+    {
+     "id": 12949814,
+     "name": "wave-up-standard-release-3.2.37.apk",
+     "url": "https://gitlab.com/-/project/747995/uploads/9b146ac2be201622573d15d030f0d728/wave-up-standard-release-3.2.37.apk",
+     "direct_asset_url": "https://gitlab.com/juanitobananas/wave-up/-/releases/v3.2.37/downloads/wave-up-standard-release-3.2.37.apk",
+     "link_type": "package"
+    }
+   ]
+  }
+ }
+]
