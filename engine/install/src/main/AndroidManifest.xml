@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Updates without a prompt for apps Delivrous installed (Android 12+). -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+    <!-- Delivrous asks to own updates for apps it installs (Android 14+). -->
+    <uses-permission android:name="android.permission.ENFORCE_UPDATE_OWNERSHIP" />
+
+    <application>
+        <receiver
+            android:name="dev.delivrous.engine.install.InstallStatusReceiver"
+            android:exported="false" />
+    </application>
+</manifest>
