@@ -1,0 +1,92 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Signed release APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: gradle/actions/wrapper-validation@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Install Android SDK packages
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
+
+      - name: Work out the version from the tag
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          name="${tag#v}"
+          core="${name%%-*}"
+          IFS=. read -r major minor patch <<< "$core"
+          if ! [[ "$major" =~ ^[0-9]+$ && "$minor" =~ ^[0-9]+$ && "$patch" =~ ^[0-9]+$ ]]; then
+            echo "Tag $tag is not vMAJOR.MINOR.PATCH" >&2; exit 1
+          fi
+          # Leaves room for 999 minors and 999 patches per major.
+          code=$(( major * 1000000 + minor * 1000 + patch ))
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [[ "$major" == 0 || "$name" == *-* ]]; then echo "prerelease=--prerelease" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Restore the release key
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build and test the release
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: >
+          ./gradlew check :app:assembleRelease --stacktrace
+          -Pdelivrous.versionName=${{ steps.version.outputs.name }}
+          -Pdelivrous.versionCode=${{ steps.version.outputs.code }}
+
+      - name: Check the APK is signed by the published release key
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          apksigner="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$apksigner" verify --verbose "$apk"
+          actual=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+          expected=$(tr -d ' \n' < release-signing-cert.sha256)
+          if [[ "$actual" != "$expected" ]]; then
+            echo "Signed by $actual, expected $expected" >&2; exit 1
+          fi
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="delivrous-${{ steps.version.outputs.name }}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$out"
+          sha256sum "$out" > "$out.sha256"
+          sha=$(cut -d' ' -f1 "$out.sha256")
+          cert=$(tr -d ' \n' < release-signing-cert.sha256)
+          gh release create "$GITHUB_REF_NAME" "$out" "$out.sha256" \
+            --title "Delivrous ${{ steps.version.outputs.name }}" \
+            ${{ steps.version.outputs.prerelease }} \
+            --notes "APK SHA-256: \`$sha\`
+
+          Signing certificate SHA-256: \`$cert\`"
+
+      - name: Remove the key from the runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"
