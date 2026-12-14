@@ -17,6 +17,12 @@ interface SourceDao {
     @Query("SELECT * FROM sources")
     suspend fun all(): List<SourceEntity>
 
+    @Query("SELECT * FROM sources WHERE id = :id")
+    suspend fun get(id: Long): SourceEntity?
+
+    @Query("SELECT * FROM sources WHERE kind = :kind AND base_url = :baseUrl")
+    suspend fun find(kind: dev.delivrous.core.model.SourceKind, baseUrl: String): SourceEntity?
+
     @Insert
     suspend fun insert(source: SourceEntity): Long
 
@@ -40,6 +46,9 @@ interface AppDao {
 
     @Query("DELETE FROM apps WHERE package_name = :packageName")
     suspend fun delete(packageName: String)
+
+    @Query("SELECT COUNT(*) FROM apps WHERE source_id = :sourceId")
+    suspend fun countForSource(sourceId: Long): Int
 }
 
 @Dao

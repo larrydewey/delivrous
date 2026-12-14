@@ -19,4 +19,5 @@ dependencies {
     testImplementation(libs.work.testing)
     testImplementation(libs.okhttp.mockwebserver)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(testFixtures(project(":engine:verify")))
 }

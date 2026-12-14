@@ -15,7 +15,22 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.toRoute
+import dev.delivrous.app.DelivrousApp
+import dev.delivrous.app.ui.NoticeHost
+import dev.delivrous.app.ui.add.AddAppScreen
+import dev.delivrous.app.ui.add.AddAppViewModel
+import dev.delivrous.app.ui.factory
+import dev.delivrous.app.ui.scan.ScanScreen
+import dev.delivrous.app.ui.scan.ScanViewModel
+import dev.delivrous.app.ui.sources.SourcesScreen
+import dev.delivrous.app.ui.sources.SourcesViewModel
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
@@ -46,6 +61,12 @@ import kotlinx.serialization.Serializable
 /** The "You" tab: Settings. The library's gear opens the same screen. */
 @Serializable data object YouRoute
 
+/** The token scanner, opened from one forge's card: grants for any other forge are refused. */
+@Serializable data class ScanRoute(val forge: String)
+
+/** Add an app from a pasted, shared or browsed link. */
+@Serializable data class AddAppRoute(val link: String = "")
+
 private data class Tab(val route: Any, val label: Int, val icon: ImageVector)
 
 private val tabs = listOf(
@@ -56,8 +77,15 @@ private val tabs = listOf(
 )
 
 @Composable
-fun DelivrousNav(library: LibraryViewModel) {
+fun DelivrousNav(app: DelivrousApp, library: LibraryViewModel, sharedLink: String?, onSharedLinkUsed: () -> Unit) {
     val nav = rememberNavController()
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(sharedLink) {
+        if (sharedLink != null) {
+            nav.navigate(AddAppRoute(sharedLink))
+            onSharedLinkUsed()
+        }
+    }
     val entry by nav.currentBackStackEntryAsState()
     val libraryState by library.state.collectAsStateWithLifecycle()
     val updates = libraryState.ready.size
@@ -67,6 +95,7 @@ fun DelivrousNav(library: LibraryViewModel) {
         restoreState = true
     }
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         bottomBar = {
             Column {
                 HorizontalDivider(color = Tokens.colors.bone)
@@ -106,13 +135,24 @@ fun DelivrousNav(library: LibraryViewModel) {
         Box(Modifier.fillMaxSize().padding(padding)) {
             NavHost(nav, startDestination = AppsRoute) {
                 composable<AppsRoute> {
-                    LibraryScreen(library, onOpenSettings = { go(YouRoute) }, onAddApp = { go(SourcesRoute) })
+                    LibraryScreen(library, onOpenSettings = { go(YouRoute) }, onAddApp = { nav.navigate(AddAppRoute()) })
                 }
                 composable<UpdatesRoute> {
                     PlaceholderScreen(stringResource(R.string.tab_updates), stringResource(R.string.placeholder_updates))
                 }
                 composable<SourcesRoute> {
-                    PlaceholderScreen(stringResource(R.string.tab_sources), stringResource(R.string.placeholder_sources))
+                    val vm: SourcesViewModel = viewModel(factory = factory { SourcesViewModel(app.sources, app.database.apps(), app.gneist) })
+                    SourcesScreen(vm, onScanToken = { nav.navigate(ScanRoute(it)) }, onAddRepo = { nav.navigate(AddAppRoute(it)) })
+                }
+                composable<ScanRoute> { entry ->
+                    val route: ScanRoute = entry.toRoute()
+                    val vm: ScanViewModel = viewModel(factory = factory { ScanViewModel(app.sources, app.database.sources(), route.forge) })
+                    ScanScreen(vm, onBack = { nav.popBackStack() })
+                }
+                composable<AddAppRoute> { entry ->
+                    val route: AddAppRoute = entry.toRoute()
+                    val vm: AddAppViewModel = viewModel(factory = factory { AddAppViewModel(app.delivery, route.link.ifBlank { null }) })
+                    AddAppScreen(vm, onBack = { nav.popBackStack() }, onDone = { go(AppsRoute) })
                 }
                 composable<YouRoute> {
                     PlaceholderScreen(stringResource(R.string.settings), stringResource(R.string.placeholder_settings))
@@ -120,4 +160,5 @@ fun DelivrousNav(library: LibraryViewModel) {
             }
         }
     }
+    NoticeHost(app.delivery, snackbar)
 }
