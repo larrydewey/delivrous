@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Delivrous</string>
+    <string name="settings">Settings</string>
+
+    <string name="tab_apps">Apps</string>
+    <string name="tab_updates">Updates</string>
+    <string name="tab_sources">Sources</string>
+    <string name="tab_you">You</string>
+    <plurals name="tab_updates_badge">
+        <item quantity="one">Updates, %d ready</item>
+        <item quantity="other">Updates, %d ready</item>
+    </plurals>
+
+    <string name="library_search">Search apps</string>
+    <string name="library_search_close">Close search</string>
+    <string name="library_search_label">App name</string>
+    <string name="library_no_match">No app matches \"%1$s\"</string>
+    <plurals name="library_updates_ready">
+        <item quantity="one">%d update ready</item>
+        <item quantity="other">%d updates ready</item>
+    </plurals>
+    <string name="library_updating_now">Updating now</string>
+    <string name="library_installs_quietly">installs quietly</string>
+    <string name="library_never_checked">Not checked yet</string>
+    <string name="library_checked_now">Checked just now</string>
+    <plurals name="library_checked_minutes">
+        <item quantity="one">Checked %d min ago</item>
+        <item quantity="other">Checked %d min ago</item>
+    </plurals>
+    <plurals name="library_checked_hours">
+        <item quantity="one">Checked %d hour ago</item>
+        <item quantity="other">Checked %d hours ago</item>
+    </plurals>
+    <string name="library_update_all">Update all</string>
+    <string name="library_updating">Updating</string>
+    <string name="library_ready">Ready to update</string>
+    <string name="library_up_to_date">Up to date</string>
+    <string name="library_update">Update</string>
+    <string name="library_update_app">Update %1$s</string>
+    <string name="library_version_change">%1$s → %2$s · %3$s</string>
+    <string name="library_version_change_spoken">%1$s to %2$s, from %3$s</string>
+    <string name="library_version_source">%1$s · %2$s</string>
+    <string name="library_add_app">Add app</string>
+
+    <string name="step_downloading">Downloading</string>
+    <string name="step_checking_sha256">Checking SHA-256</string>
+    <string name="step_checking_signer">Checking signer · same key as installed</string>
+    <string name="step_installing">Installing</string>
+
+    <string name="placeholder_updates">The updates queue arrives in a later build.</string>
+    <string name="placeholder_sources">Sources arrive with the Gneist source in the next build.</string>
+    <string name="placeholder_settings">Settings arrive in a later build.</string>
+</resources>
