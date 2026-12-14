@@ -173,6 +173,7 @@ private fun resultText(r: ScanResult, host: String): String = when (r) {
         is AddToken.WrongForge -> stringResource(R.string.scan_wrong_forge, f.named.removePrefix("https://"), host)
         is AddToken.NeedsNewerGneist -> stringResource(R.string.scan_needs_newer)
         AddToken.NotAForge -> stringResource(R.string.scan_not_forge)
+        AddToken.NotAToken -> stringResource(R.string.scan_bad_token)
         AddToken.Offline -> stringResource(R.string.scan_offline)
         AddToken.Stored -> stringResource(R.string.scan_stored, host)
     }

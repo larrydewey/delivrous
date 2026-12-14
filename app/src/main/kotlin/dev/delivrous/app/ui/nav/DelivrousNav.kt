@@ -151,7 +151,7 @@ fun DelivrousNav(app: DelivrousApp, library: LibraryViewModel, sharedLink: Strin
                 }
                 composable<AddAppRoute> { entry ->
                     val route: AddAppRoute = entry.toRoute()
-                    val vm: AddAppViewModel = viewModel(factory = factory { AddAppViewModel(app.delivery, route.link.ifBlank { null }) })
+                    val vm: AddAppViewModel = viewModel(factory = factory { AddAppViewModel(app.delivery, app.sources, route.link.ifBlank { null }) })
                     AddAppScreen(vm, onBack = { nav.popBackStack() }, onDone = { go(AppsRoute) })
                 }
                 composable<YouRoute> {

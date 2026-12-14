@@ -46,6 +46,8 @@ import java.io.IOException
 /** Why something didn't install, grouped by the plain message the user sees. */
 enum class Problem {
     NO_DIGEST,
+    NOT_STATED_SIGNER,
+    INDEX_UNTRUSTED,
     DIGEST_MISMATCH,
     DOWNLOAD_FAILED,
     TOO_LARGE,
@@ -380,6 +382,8 @@ class Delivery(
         onProblem(Problem.RATE_LIMITED)
     } catch (_: SourceException.Unsupported) {
         onProblem(Problem.NEEDS_NEWER_GNEIST)
+    } catch (_: SourceException.Untrusted) {
+        onProblem(Problem.INDEX_UNTRUSTED)
     } catch (_: SourceException) {
         onProblem(Problem.SOURCE_ERROR)
     } catch (_: IOException) {
@@ -393,6 +397,7 @@ class Delivery(
             is Stop.Download -> if (stop.result == DownloadResult.TooLarge) Problem.TOO_LARGE else Problem.DOWNLOAD_FAILED
             is Stop.Archive, is Stop.Unreadable -> Problem.NOT_AN_APP
             is Stop.BadSignature -> Problem.BAD_SIGNATURE
+            is Stop.NotStatedSigner -> Problem.NOT_STATED_SIGNER
             is Stop.Splits -> when (stop.reason) {
                 is SplitChoice.Reason.NoBuildForCpu -> Problem.NO_BUILD_FOR_CPU
                 is SplitChoice.Reason.NeedsNewerAndroid -> Problem.NEEDS_NEWER_ANDROID

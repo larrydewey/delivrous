@@ -3,9 +3,11 @@ package dev.delivrous.app.ui.add
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.delivrous.app.data.Delivery
+import dev.delivrous.app.data.KnownSource
 import dev.delivrous.app.data.Outcome
 import dev.delivrous.app.data.Problem
 import dev.delivrous.app.data.Progress
+import dev.delivrous.app.data.SourcesRepository
 import dev.delivrous.core.model.Asset
 import dev.delivrous.core.model.Release
 import dev.delivrous.engine.select.AssetChoice
@@ -27,7 +29,8 @@ sealed interface AddPhase {
 
     data object LookingUp : AddPhase
 
-    data object NotRecognised : AddPhase
+    /** No added source knows the link. [suggest] is a well-known source it is from, which the user can add in one tap. */
+    data class NotRecognised(val suggest: KnownSource? = null, val adding: Boolean = false, val failed: Boolean = false) : AddPhase
 
     data class Failed(val problem: Problem, val found: Found? = null) : AddPhase
 
@@ -54,12 +57,29 @@ sealed interface AddPhase {
 
 data class AddUiState(val link: String = "", val phase: AddPhase = AddPhase.Idle)
 
-class AddAppViewModel(private val delivery: Delivery, initialLink: String?) : ViewModel() {
+class AddAppViewModel(
+    private val delivery: Delivery,
+    private val sources: SourcesRepository,
+    initialLink: String?,
+) : ViewModel() {
     private val _state = MutableStateFlow(AddUiState(link = initialLink.orEmpty()))
     val state: StateFlow<AddUiState> = _state
 
     init {
         if (!initialLink.isNullOrBlank()) lookUp()
+    }
+
+    /** Adds the source the link is from, then looks the link up again. */
+    fun addSuggestedSource() {
+        val p = _state.value.phase as? AddPhase.NotRecognised ?: return
+        val known = p.suggest ?: return
+        phase(p.copy(adding = true, failed = false))
+        viewModelScope.launch {
+            when (sources.addKnown(known)) {
+                is SourcesRepository.AddSource.Added, is SourcesRepository.AddSource.AlreadyAdded -> lookUp()
+                else -> phase(p.copy(adding = false, failed = true))
+            }
+        }
     }
 
     fun setLink(text: String) {
@@ -74,7 +94,10 @@ class AddAppViewModel(private val delivery: Delivery, initialLink: String?) : Vi
         phase(AddPhase.LookingUp)
         viewModelScope.launch {
             val resolved = delivery.resolve(link)
-            if (resolved !is Delivery.Resolve.Found) return@launch phase(AddPhase.NotRecognised)
+            if (resolved !is Delivery.Resolve.Found) {
+                val known = KnownSource.forLink(link)?.takeIf { !sources.has(it) }
+                return@launch phase(AddPhase.NotRecognised(known))
+            }
             when (val l = delivery.lookup(resolved.adapter, resolved.ref)) {
                 is Delivery.Lookup.Failed -> phase(AddPhase.Failed(l.problem))
                 is Delivery.Lookup.Found -> {

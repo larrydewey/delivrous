@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.delivrous.app.R
+import dev.delivrous.core.model.SourceKind
 import dev.delivrous.app.ui.components.AppTile
 import dev.delivrous.app.ui.icons.LineIcons
 import dev.delivrous.app.ui.library.Step
@@ -87,7 +88,7 @@ fun AddAppScreen(viewModel: AddAppViewModel, onBack: () -> Unit, onDone: () -> U
             when (val p = state.phase) {
                 AddPhase.Idle -> Unit
                 AddPhase.LookingUp -> Busy(stringResource(R.string.add_looking_up))
-                AddPhase.NotRecognised -> Message(LineIcons.Warning, c.bad, stringResource(R.string.add_not_recognised))
+                is AddPhase.NotRecognised -> NotRecognised(p, viewModel)
                 is AddPhase.Failed -> {
                     p.found?.let { Header(it, null) }
                     Message(LineIcons.Warning, c.bad, problemText(p.problem))
@@ -137,7 +138,12 @@ private fun sourceLine(phase: AddPhase): String? {
         is AddPhase.Choose -> phase.found
         else -> null
     } ?: return null
-    return stringResource(if (found.summary.isPrivate) R.string.add_source_line_private else R.string.add_source_line_public)
+    val source = found.ref.source
+    return when (source.kind) {
+        SourceKind.GNEIST -> stringResource(if (found.summary.isPrivate) R.string.add_source_line_private else R.string.add_source_line_public)
+        SourceKind.FDROID -> stringResource(R.string.add_source_line_repo, source.name)
+        else -> stringResource(if (found.summary.isPrivate) R.string.add_source_line_forge_private else R.string.add_source_line_forge, source.name)
+    }
 }
 
 @Composable
@@ -153,6 +159,29 @@ private fun Message(icon: ImageVector, tint: androidx.compose.ui.graphics.Color,
     Row(Modifier.padding(20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Icon(icon, contentDescription = null, tint = tint)
         Text(text, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun NotRecognised(p: AddPhase.NotRecognised, viewModel: AddAppViewModel) {
+    val c = Tokens.colors
+    val known = p.suggest
+    if (known == null) {
+        Message(LineIcons.Warning, c.bad, stringResource(R.string.add_not_recognised))
+        return
+    }
+    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.add_suggest_source, known.title), style = MaterialTheme.typography.bodyMedium)
+        if (p.failed) Text(stringResource(R.string.add_suggest_failed, known.title), style = MaterialTheme.typography.bodySmall, color = c.bad)
+        if (p.adding) {
+            Busy(stringResource(R.string.add_source_checking))
+        } else {
+            Button(
+                onClick = viewModel::addSuggestedSource,
+                colors = ButtonDefaults.buttonColors(containerColor = c.ember, contentColor = c.onEmber),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.add_suggest_action, known.title)) }
+        }
     }
 }
 
