@@ -145,6 +145,8 @@ class AddAppViewModel(
                     is Outcome.Installed -> AddPhase.Installed(ready.found.summary.name, ready.found.release.versionName)
                     is Outcome.Stopped -> AddPhase.Failed(outcome.problem, ready.found)
                     is Outcome.SignerChanged -> AddPhase.SignerChanged(ready)
+                    // Only background updates leave Android's prompt for later; adding is never in the background.
+                    Outcome.WaitingForYou -> AddPhase.Failed(dev.delivrous.app.data.Problem.ANDROID_CANCELLED, ready.found)
                 },
             )
         }

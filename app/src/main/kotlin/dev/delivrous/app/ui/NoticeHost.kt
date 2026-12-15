@@ -37,7 +37,7 @@ import kotlinx.coroutines.launch
 
 /** Shows what [Delivery] reports from background installs: prompts, stops and the signer stop. */
 @Composable
-fun NoticeHost(delivery: Delivery, snackbar: SnackbarHostState) {
+fun NoticeHost(delivery: Delivery, snackbar: SnackbarHostState, showSignerTip: Boolean = false, onSignerTipSeen: () -> Unit = {}) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var shown by remember { mutableStateOf<Notice?>(null) }
@@ -87,6 +87,8 @@ fun NoticeHost(delivery: Delivery, snackbar: SnackbarHostState) {
         )
         is Notice.SignerChanged -> SignerStop(
             n,
+            // Kept for as long as this stop is open, though marking it seen turns the setting off.
+            tip = remember(n) { showSignerTip },
             onKeep = {
                 shown = null
                 scope.launch { delivery.skip(n.packageName, n.version) }
@@ -108,11 +110,15 @@ fun NoticeHost(delivery: Delivery, snackbar: SnackbarHostState) {
         )
         else -> Unit
     }
+    // The tip explains what a signer is the first time a signer stop appears, then never again.
+    if (shown is Notice.SignerChanged && showSignerTip) {
+        LaunchedEffect(Unit) { onSignerTipSeen() }
+    }
 }
 
 /** design/screens/SignerStop.dc.html: the install stopped because the key changed. No override, only the user's choice to uninstall. */
 @Composable
-private fun SignerStop(n: Notice.SignerChanged, onKeep: () -> Unit, onCheck: (() -> Unit)?, onUninstall: () -> Unit, onDismiss: () -> Unit) {
+private fun SignerStop(n: Notice.SignerChanged, tip: Boolean, onKeep: () -> Unit, onCheck: (() -> Unit)?, onUninstall: () -> Unit, onDismiss: () -> Unit) {
     val c = Tokens.colors
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -121,6 +127,7 @@ private fun SignerStop(n: Notice.SignerChanged, onKeep: () -> Unit, onCheck: (()
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.signer_headline, n.app, n.version), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(R.string.signer_body), style = MaterialTheme.typography.bodyMedium)
+                if (tip) Text(stringResource(R.string.tip_signer_stop), style = MaterialTheme.typography.bodySmall, color = c.muted)
                 KeyBlock(stringResource(R.string.signer_installed, n.installedVersion.orEmpty()), n.pinned, known = true)
                 KeyBlock(stringResource(R.string.signer_this_release, n.version), n.found, known = false)
                 Text(stringResource(R.string.signer_uninstall_note, n.app), style = MaterialTheme.typography.bodySmall, color = c.muted)

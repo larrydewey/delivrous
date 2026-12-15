@@ -18,6 +18,9 @@ interface SourceDao {
     suspend fun all(): List<SourceEntity>
 
     @Query("SELECT * FROM sources WHERE id = :id")
+    fun observe(id: Long): Flow<SourceEntity?>
+
+    @Query("SELECT * FROM sources WHERE id = :id")
     suspend fun get(id: Long): SourceEntity?
 
     @Query("SELECT * FROM sources WHERE kind = :kind AND base_url = :baseUrl")
@@ -34,6 +37,9 @@ interface SourceDao {
 interface AppDao {
     @Query("SELECT * FROM apps ORDER BY name COLLATE NOCASE")
     fun observeAll(): Flow<List<AppEntity>>
+
+    @Query("SELECT * FROM apps ORDER BY name COLLATE NOCASE")
+    suspend fun all(): List<AppEntity>
 
     @Query("SELECT * FROM apps WHERE package_name = :packageName")
     fun observe(packageName: String): Flow<AppEntity?>

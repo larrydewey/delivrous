@@ -2,6 +2,7 @@ package dev.delivrous.app.ui.library
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -45,11 +47,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.delivrous.app.R
 import dev.delivrous.app.ui.components.AppTile
 import dev.delivrous.app.ui.components.SectionHeader
+import dev.delivrous.app.ui.components.TipCard
 import dev.delivrous.app.ui.icons.LineIcons
 import dev.delivrous.app.ui.theme.Tokens
 
 @Composable
-fun LibraryScreen(viewModel: LibraryViewModel, onOpenSettings: () -> Unit, onAddApp: () -> Unit, now: () -> Long = System::currentTimeMillis) {
+fun LibraryScreen(
+    viewModel: LibraryViewModel,
+    onOpenSettings: () -> Unit,
+    onAddApp: () -> Unit,
+    onOpenApp: (String) -> Unit,
+    showAddTip: Boolean = false,
+    onDismissAddTip: () -> Unit = {},
+    now: () -> Long = System::currentTimeMillis,
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 96.dp)) {
@@ -61,9 +72,15 @@ fun LibraryScreen(viewModel: LibraryViewModel, onOpenSettings: () -> Unit, onAdd
                     Hero(state.ready.size, state.lastCheckedAtMs, now(), onUpdateAll = viewModel::updateAll)
                 }
             }
-            section(R.string.library_updating, "updating", state.updating) { UpdatingRow(it) }
-            section(R.string.library_ready, "ready", state.ready) { ReadyRow(it, onUpdate = { viewModel.update(it.packageName) }) }
-            section(R.string.library_up_to_date, "uptodate", state.upToDate) { UpToDateRow(it) }
+            if (showAddTip) {
+                item(key = "tip") { TipCard(stringResource(R.string.tip_library_add), onDismissAddTip) }
+            }
+            section(R.string.library_updating, "updating", state.updating) { UpdatingRow(it, onOpenApp) }
+            section(R.string.library_ready, "ready", state.ready) { ReadyRow(it, onOpenApp, onUpdate = { viewModel.update(it.packageName) }) }
+            section(R.string.library_not_installed, "notinstalled", state.notInstalled) {
+                ReadyRow(it, onOpenApp, onUpdate = { viewModel.update(it.packageName) }, install = true)
+            }
+            section(R.string.library_up_to_date, "uptodate", state.upToDate) { UpToDateRow(it, onOpenApp) }
             if (state.isEmpty && state.query.isBlank()) {
                 item(key = "empty") {
                     Text(
@@ -202,9 +219,12 @@ private fun checkedText(lastCheckedAtMs: Long?, now: Long): String {
 }
 
 @Composable
-private fun AppRow(app: LibraryApp, trailing: @Composable (() -> Unit)? = null, body: @Composable () -> Unit) {
+private fun AppRow(app: LibraryApp, onOpen: (String) -> Unit, trailing: @Composable (() -> Unit)? = null, body: @Composable () -> Unit) {
+    val openLabel = stringResource(R.string.library_open_page)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = 20.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().heightIn(min = 64.dp)
+            .clickable(role = Role.Button, onClickLabel = openLabel) { onOpen(app.packageName) }
+            .padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -215,10 +235,10 @@ private fun AppRow(app: LibraryApp, trailing: @Composable (() -> Unit)? = null, 
 }
 
 @Composable
-private fun UpdatingRow(app: LibraryApp) {
+private fun UpdatingRow(app: LibraryApp, onOpen: (String) -> Unit) {
     val status = app.status as AppStatus.Updating
     val c = Tokens.colors
-    AppRow(app) {
+    AppRow(app, onOpen) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row {
                 Text(app.name, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -250,11 +270,12 @@ private fun stepText(step: Step): String = stringResource(
 )
 
 @Composable
-private fun ReadyRow(app: LibraryApp, onUpdate: () -> Unit) {
+private fun ReadyRow(app: LibraryApp, onOpen: (String) -> Unit, onUpdate: () -> Unit, install: Boolean = false) {
     val c = Tokens.colors
-    val label = stringResource(R.string.library_update_app, app.name)
+    val label = stringResource(if (install) R.string.library_install_app else R.string.library_update_app, app.name)
     AppRow(
         app,
+        onOpen,
         trailing = {
             OutlinedButton(
                 onClick = onUpdate,
@@ -263,15 +284,16 @@ private fun ReadyRow(app: LibraryApp, onUpdate: () -> Unit) {
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = c.ember),
                 contentPadding = PaddingValues(horizontal = 14.dp),
             ) {
-                Text(stringResource(R.string.library_update), style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(if (install) R.string.app_page_install else R.string.library_update), style = MaterialTheme.typography.labelLarge)
             }
         },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(app.name, style = MaterialTheme.typography.titleSmall)
-            val spoken = stringResource(R.string.library_version_change_spoken, app.installedVersion, app.latestVersion, app.sourceLabel)
+            val spoken = if (install) stringResource(R.string.library_not_installed_line, app.sourceLabel)
+            else stringResource(R.string.library_version_change_spoken, app.installedVersion, app.latestVersion, app.sourceLabel)
             Text(
-                stringResource(R.string.library_version_change, app.installedVersion, app.latestVersion, app.sourceLabel),
+                if (install) spoken else stringResource(R.string.library_version_change, app.installedVersion, app.latestVersion, app.sourceLabel),
                 modifier = Modifier.semantics { contentDescription = spoken },
                 style = MaterialTheme.typography.bodySmall,
                 color = c.muted,
@@ -281,8 +303,8 @@ private fun ReadyRow(app: LibraryApp, onUpdate: () -> Unit) {
 }
 
 @Composable
-private fun UpToDateRow(app: LibraryApp) {
-    AppRow(app) {
+private fun UpToDateRow(app: LibraryApp, onOpen: (String) -> Unit) {
+    AppRow(app, onOpen) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(app.name, style = MaterialTheme.typography.titleSmall)
             Text(

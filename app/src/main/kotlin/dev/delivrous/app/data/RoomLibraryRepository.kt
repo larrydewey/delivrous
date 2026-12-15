@@ -41,6 +41,7 @@ class RoomLibraryRepository(
     private fun AppEntity.toLibraryApp(label: String, progress: Progress?): LibraryApp {
         val status = when {
             progress != null -> AppStatus.Updating(progress.fraction, progress.step)
+            installedVersionName == null -> AppStatus.NotInstalled
             UpdateChecker.hasUpdate(this) -> AppStatus.UpdateReady
             else -> AppStatus.UpToDate
         }

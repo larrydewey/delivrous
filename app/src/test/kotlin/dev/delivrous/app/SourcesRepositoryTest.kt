@@ -12,7 +12,6 @@ import dev.delivrous.app.data.KnownSource
 import dev.delivrous.app.data.SourcesRepository.AddSource
 import dev.delivrous.app.data.SourcesRepository.AddToken
 import dev.delivrous.auth.GrantLink
-import dev.delivrous.auth.TokenCipher
 import dev.delivrous.auth.TokenVault
 import dev.delivrous.core.data.db.DelivrousDatabase
 import dev.delivrous.engine.work.HostGuard
@@ -41,17 +40,6 @@ import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-
-/** Not encryption: the vault's behaviour is tested in :auth. This only keeps tokens apart by forge. */
-private class PlainCipher : TokenCipher {
-    override fun encrypt(plain: ByteArray, aad: ByteArray) = aad.size.toByte().let { byteArrayOf(it) } + aad + plain
-
-    override fun decrypt(blob: ByteArray, aad: ByteArray): ByteArray {
-        val n = blob[0].toInt()
-        require(blob.copyOfRange(1, 1 + n).contentEquals(aad))
-        return blob.copyOfRange(1 + n, blob.size)
-    }
-}
 
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)

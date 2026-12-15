@@ -33,6 +33,7 @@ fun problemRes(p: Problem): Int = when (p) {
     Problem.ANDROID_CANCELLED -> R.string.problem_android_cancelled
     Problem.ANDROID_BLOCKED -> R.string.problem_android_blocked
     Problem.ANDROID_CONFLICT -> R.string.problem_android_conflict
+    Problem.ANDROID_DOWNGRADE -> R.string.problem_android_downgrade
     Problem.ANDROID_STORAGE -> R.string.problem_android_storage
     Problem.ANDROID_FAILED -> R.string.problem_android_failed
 }
