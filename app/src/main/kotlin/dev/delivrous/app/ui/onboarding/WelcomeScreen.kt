@@ -141,7 +141,9 @@ fun WelcomeScreen(viewModel: WelcomeViewModel, onObtainium: () -> Unit, onAddSou
                         style = MaterialTheme.typography.headlineMedium,
                     )
                     if (!state.scanning) {
-                        Text(pluralStringResource(R.plurals.welcome_matched, state.matched.size, state.matched.size), style = MaterialTheme.typography.bodyMedium, color = c.muted)
+                        Text(
+                            if (state.matched.isEmpty()) stringResource(R.string.welcome_matched_none) else pluralStringResource(R.plurals.welcome_matched, state.matched.size, state.matched.size),
+                            style = MaterialTheme.typography.bodyMedium, color = c.muted)
                     } else if (state.total > 0) {
                         Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Text(stringResource(R.string.welcome_progress, state.looked, state.total), style = MaterialTheme.typography.bodySmall, color = c.muted)

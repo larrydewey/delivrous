@@ -141,6 +141,7 @@
     <string name="welcome_eyebrow">Welcome to Delivrous</string>
     <string name="welcome_looking">Looking at the apps on your phone…</string>
     <string name="welcome_progress">Looked up %1$d of %2$d</string>
+    <string name="welcome_matched_none">None of them match a source you added yet. Add a source, or import Obtainium\'s list.</string>
     <string name="welcome_obtainium">Coming from Obtainium? Import your list</string>
     <string name="welcome_repos">Look in F-Droid and IzzyOnDroid too? Delivrous adds them as sources, with their signing keys built in.</string>
     <string name="welcome_repos_add">Add and look again</string>

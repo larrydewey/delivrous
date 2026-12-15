@@ -26,6 +26,9 @@ enum class FailureKind {
     /** Conflicts with the installed copy: a different signer, or a downgrade Android refuses. */
     CONFLICT,
 
+    /** Android refuses to replace a newer copy with an older one. */
+    DOWNGRADE,
+
     /** Not made for this phone. */
     INCOMPATIBLE,
 

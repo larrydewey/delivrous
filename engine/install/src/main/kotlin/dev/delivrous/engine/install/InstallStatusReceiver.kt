@@ -19,15 +19,22 @@ class InstallStatusReceiver : BroadcastReceiver() {
                     ?.let { InstallEvent.NeedsConfirmation(it) }
                     ?: InstallEvent.Finished(InstallResult.Failed(FailureKind.OTHER, null))
             PackageInstaller.STATUS_SUCCESS -> InstallEvent.Finished(InstallResult.Installed)
-            else -> InstallEvent.Finished(
-                InstallResult.Failed(kindOf(status), intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)),
-            )
+            else -> {
+                val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+                InstallEvent.Finished(InstallResult.Failed(kindOf(status, message), message))
+            }
         }
         channels[sessionId]?.trySend(event)
     }
 
     companion object {
         internal val channels = ConcurrentHashMap<Int, Channel<InstallEvent>>()
+
+        internal fun kindOf(status: Int, message: String? = null): FailureKind = when {
+            // Android reports a refused downgrade as "invalid"; only its message tells them apart.
+            message?.contains("INSTALL_FAILED_VERSION_DOWNGRADE") == true -> FailureKind.DOWNGRADE
+            else -> kindOf(status)
+        }
 
         internal fun kindOf(status: Int): FailureKind = when (status) {
             PackageInstaller.STATUS_FAILURE_ABORTED -> FailureKind.CANCELLED

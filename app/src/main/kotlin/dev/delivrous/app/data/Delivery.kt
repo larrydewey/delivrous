@@ -575,6 +575,21 @@ class Delivery(
         onProgress: (Progress) -> Unit = {},
         pick: suspend (SourceAdapter, AppRef) -> Release?,
     ): Attempt {
+        // Whoever started it, the card's progress ends with the attempt.
+        try {
+            return attemptRelease(app, background, olderChosen, onProgress, pick)
+        } finally {
+            running.update { it - app.packageName }
+        }
+    }
+
+    private suspend fun attemptRelease(
+        app: AppEntity,
+        background: Boolean,
+        olderChosen: Boolean,
+        onProgress: (Progress) -> Unit,
+        pick: suspend (SourceAdapter, AppRef) -> Release?,
+    ): Attempt {
         val packageName = app.packageName
         val (adapter, ref) = target(app) ?: return Attempt.Failed(Problem.NOT_FOUND)
         fun progress(p: Progress) {
@@ -664,6 +679,7 @@ class Delivery(
                                 FailureKind.CANCELLED -> Problem.ANDROID_CANCELLED
                                 FailureKind.BLOCKED -> Problem.ANDROID_BLOCKED
                                 FailureKind.CONFLICT -> Problem.ANDROID_CONFLICT
+                                FailureKind.DOWNGRADE -> Problem.ANDROID_DOWNGRADE
                                 FailureKind.INCOMPATIBLE -> Problem.NO_BUILD_FOR_CPU
                                 FailureKind.INVALID -> Problem.NOT_AN_APP
                                 FailureKind.STORAGE -> Problem.ANDROID_STORAGE
