@@ -76,9 +76,11 @@ class SelfUpdate(
         val me = installedApps.get(selfPackage) ?: return Result.Failed(Problem.NOT_FOUND)
         if (me.signers != setOf(RELEASE_KEY)) return Result.NotAReleaseBuild
         var last: Problem = Problem.NOT_FOUND
-        suspend fun tryFollow(adapter: SourceAdapter, ref: AppRef): Boolean = when (val c = delivery.checkSigner(adapter, ref, me, null, beta = false)) {
+        // Every 0.x release of Delivrous is published as a beta build, so following
+        // itself includes beta builds; the user can turn that off on its app page.
+        suspend fun tryFollow(adapter: SourceAdapter, ref: AppRef): Boolean = when (val c = delivery.checkSigner(adapter, ref, me, null, beta = true)) {
             is SignerCheck.Same -> {
-                delivery.adopt(ref, "Delivrous", me, c, AppRules())
+                delivery.adopt(ref, "Delivrous", me, c, AppRules(betaBuilds = true))
                 true
             }
             is SignerCheck.Different -> false.also { last = Problem.NOT_STATED_SIGNER }
