@@ -5,6 +5,7 @@ import dev.delivrous.core.model.SourceKind
 import dev.delivrous.sources.api.AppRef
 import dev.delivrous.sources.api.LatestCheck
 import dev.delivrous.sources.api.SourceException
+import dev.delivrous.sources.api.TokenCheck
 import dev.delivrous.sources.api.TokenPresence
 import kotlinx.coroutines.test.runTest
 import mockwebserver3.MockResponse

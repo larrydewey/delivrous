@@ -74,6 +74,10 @@ dependencies {
     implementation(project(":engine:work"))
     implementation(project(":auth"))
     implementation(project(":sources:gneist"))
+    implementation(project(":sources:github"))
+    implementation(project(":sources:forgejo"))
+    implementation(project(":sources:gitlab"))
+    implementation(project(":sources:fdroid"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

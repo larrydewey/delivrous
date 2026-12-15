@@ -1,0 +1,260 @@
+[
+ {
+  "tag_name": "v1.9.0",
+  "name": "v1.7.4",
+  "draft": true,
+  "prerelease": false,
+  "created_at": "2026-11-01T05:56:39Z",
+  "published_at": null,
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697577559",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34609838,
+    "digest": "sha256:f9216f721a7713b75929e0806bc18586f8fcf7328fbbff99b6aef1debb9eef80",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697577861",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:a352aa4ff9286ccf72e123f58e641ed56c32ccd265ac28edd5bdcb942fbde6d8",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697578709",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 94182837,
+    "digest": "sha256:7f6b01c55a9ae140c336200be4a8941e7c654d77f68cae5ff6937d49e1ec83a2",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697579552",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36936351,
+    "digest": "sha256:f4e0ba24f2ba7b49d7268a8f7b47b9c233afd864d1e5214f709e6e2ae30a7580",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Fix URL parsing for self-hosted instances. by @rauaap in https://github.com/ImranR98/Obtainium/pull/3472\r\n* fix: correct changelog links and preserve line breaks by @nyxiereal in "
+ },
+ {
+  "tag_name": "v1.8.0-beta.1",
+  "name": "v1.8.0-beta.1",
+  "draft": false,
+  "prerelease": true,
+  "created_at": "2026-11-23T17:55:38Z",
+  "published_at": "2026-12-01T10:00:00Z",
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784265691",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34089646,
+    "digest": "sha256:dd80da62348d5ad57a8d53ef4247f90d4f58c396a4ab797218ca3eb6d3b96918",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.8.0-beta.1/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784267909",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:454d3f2bf8eb3b1090dc3718450c8753bc5d1db326f478dc468a5f5a8809c14b",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.8.0-beta.1/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784275195",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 92933557,
+    "digest": "sha256:36a7e1020c27157df61606e8459fbdc6cafba147c045a1110f58d3c8b78678ef",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.8.0-beta.1/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784282342",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36223647,
+    "digest": "sha256:0a50495e1797067dd1a84b1aaf2aae5bf369d35f16f9301d8820b6667da79525",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.8.0-beta.1/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Translation: Update hu.json by @summoner001 in https://github.com/ImranR98/Obtainium/pull/3480\r\n* Update ru.json by @solokot in https://github.com/ImranR98/Obtainium/pull/3483\r\n* "
+ },
+ {
+  "tag_name": "v1.7.5",
+  "name": "v1.7.5",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-11-23T17:55:38Z",
+  "published_at": "2026-11-23T19:41:54Z",
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784265691",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34089646,
+    "digest": "sha256:dd80da62348d5ad57a8d53ef4247f90d4f58c396a4ab797218ca3eb6d3b96918",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784267909",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:454d3f2bf8eb3b1090dc3718450c8753bc5d1db326f478dc468a5f5a8809c14b",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784275195",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 92933557,
+    "digest": "sha256:36a7e1020c27157df61606e8459fbdc6cafba147c045a1110f58d3c8b78678ef",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/784282342",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36223647,
+    "digest": "sha256:0a50495e1797067dd1a84b1aaf2aae5bf369d35f16f9301d8820b6667da79525",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Translation: Update hu.json by @summoner001 in https://github.com/ImranR98/Obtainium/pull/3480\r\n* Update ru.json by @solokot in https://github.com/ImranR98/Obtainium/pull/3483\r\n* "
+ },
+ {
+  "tag_name": "v1.7.4",
+  "name": "v1.7.4",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-11-01T05:56:39Z",
+  "published_at": "2026-11-01T06:51:24Z",
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697577559",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34609838,
+    "digest": "sha256:f9216f721a7713b75929e0806bc18586f8fcf7328fbbff99b6aef1debb9eef80",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697577861",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:a352aa4ff9286ccf72e123f58e641ed56c32ccd265ac28edd5bdcb942fbde6d8",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697578709",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 94182837,
+    "digest": "sha256:7f6b01c55a9ae140c336200be4a8941e7c654d77f68cae5ff6937d49e1ec83a2",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/697579552",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36936351,
+    "digest": "sha256:f4e0ba24f2ba7b49d7268a8f7b47b9c233afd864d1e5214f709e6e2ae30a7580",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.4/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Fix URL parsing for self-hosted instances. by @rauaap in https://github.com/ImranR98/Obtainium/pull/3472\r\n* fix: correct changelog links and preserve line breaks by @nyxiereal in "
+ },
+ {
+  "tag_name": "v1.7.3",
+  "name": "v1.7.3",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-10-25T00:45:35Z",
+  "published_at": "2026-10-25T02:16:13Z",
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/673864970",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34532014,
+    "digest": "sha256:3a3caf4611b32fa665cd5d19a4b593c6b8678a3ceb69981a0e5c2253b3dc8f30",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.3/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/673865007",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:4bce078c06cba2843704c75ebee9ab89c1cdde4b4f954df3b7ab823ebebc4bb0",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.3/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/673865214",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 93924789,
+    "digest": "sha256:aa2c58d559d244a1c409c5624fc3703ef7f7fa44a83f5957ea1d7b4a1a691dcf",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.3/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/673865366",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36858527,
+    "digest": "sha256:678bb84c6019775e1b318cdef18e5e13764379b431e45f25fa2ffde5650e5f8e",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.3/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Fix Uptodown search URLs and dates, and localize the Galaxy Store option by @HotKids in https://github.com/ImranR98/Obtainium/pull/3450\r\n* Make the source URL in the app info dial"
+ },
+ {
+  "tag_name": "v1.7.2",
+  "name": "v1.7.2",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-10-24T01:35:36Z",
+  "published_at": "2026-10-24T01:53:03Z",
+  "assets": [
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/670974267",
+    "name": "app-arm64-v8a-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 34511439,
+    "digest": "sha256:f6c83f6e948a701746a0fd7fb52e6ee485b3ca952e719f7cfa3d80567a1e2f13",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.2/app-arm64-v8a-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/670974312",
+    "name": "app-arm64-v8a-release.apk.sha256",
+    "content_type": "application/octet-stream",
+    "size": 65,
+    "digest": "sha256:bdd6d690ef115b956a59b44c3ecc9a477acb37b708565f3331b565cafc48547d",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.2/app-arm64-v8a-release.apk.sha256"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/670974607",
+    "name": "app-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 93904214,
+    "digest": "sha256:7ee48749f35f8253a01af6e6a9311c382fa726a60d8dff694a313166e63eacf3",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.2/app-release.apk"
+   },
+   {
+    "url": "https://api.github.com/repos/ImranR98/Obtainium/releases/assets/670975043",
+    "name": "app-x86_64-release.apk",
+    "content_type": "application/vnd.android.package-archive",
+    "size": 36837952,
+    "digest": "sha256:eb17c70c8737b4c861735c8f402e14c59cea010bdb453d1c415f38070be52a65",
+    "browser_download_url": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.2/app-x86_64-release.apk"
+   }
+  ],
+  "body": "## What's Changed\r\n* Fix remaining casing and wording suggestions (#2381) by @huseyinapa in https://github.com/ImranR98/Obtainium/pull/3411\r\n* Apply the global APK filter when the app filter is blank "
+ }
+]

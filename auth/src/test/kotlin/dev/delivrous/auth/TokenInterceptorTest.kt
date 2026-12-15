@@ -11,7 +11,12 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class TokenInterceptorTest {
-    private val tokens = mapOf("https://git.example.com" to "gnt_one", "https://nas.lan:8443" to "gnt_two")
+    private val tokens = mapOf("https://git.example.com" to "gnt_one", "https://nas.lan:8443" to "gnt_two", "https://github.com" to "ghp_three")
+    private val scopes = listOf(
+        TokenScope("https://git.example.com/api/v1/", "https://git.example.com"),
+        TokenScope("https://nas.lan:8443/api/v1/", "https://nas.lan:8443"),
+        TokenScope("https://api.github.com/", "https://github.com"),
+    )
 
     /** Runs [url] through the interceptor and returns the Authorization header that would be sent. */
     private fun sent(url: String, preset: String? = null): String? {
@@ -20,7 +25,7 @@ class TokenInterceptorTest {
             seen = chain.request()
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK").body("".toResponseBody()).build()
         }
-        val client = OkHttpClient.Builder().addInterceptor(TokenInterceptor { tokens[it] }).addInterceptor(capture).build()
+        val client = OkHttpClient.Builder().addInterceptor(TokenInterceptor({ scopes }) { tokens[it] }).addInterceptor(capture).build()
         val b = Request.Builder().url(url)
         if (preset != null) b.header("Authorization", preset)
         client.newCall(b.build()).execute().close()
@@ -31,6 +36,7 @@ class TokenInterceptorTest {
         assertEquals("Bearer gnt_one", sent("https://git.example.com/api/v1/repos"))
         assertEquals("Bearer gnt_one", sent("https://git.example.com/api/v1/repos/cella/releases/v1/files/cella.apk"))
         assertEquals("Bearer gnt_two", sent("https://nas.lan:8443/api/v1/repos"))
+        assertEquals("Bearer ghp_three", sent("https://api.github.com/repos/a/b/releases"))
     }
 
     @Test fun `never adds a token anywhere else`() {
@@ -39,6 +45,9 @@ class TokenInterceptorTest {
         assertNull(sent("https://git.example.com:8443/api/v1/repos"))
         assertNull(sent("http://git.example.com/api/v1/repos"))
         assertNull(sent("https://github.com/api/v1/repos"))
+        assertNull(sent("https://github.com/a/b/releases/download/v1/app.apk"))
+        assertNull(sent("https://api.github.com.evil.example/repos"))
+        assertNull(sent("https://git.example.com/api/v1/../../r/wren"))
     }
 
     @Test fun `keeps a header the caller set`() {

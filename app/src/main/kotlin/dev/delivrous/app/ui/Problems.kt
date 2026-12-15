@@ -8,6 +8,8 @@ import dev.delivrous.app.data.Problem
 /** The plain message for each reason an install stopped. */
 fun problemRes(p: Problem): Int = when (p) {
     Problem.NO_DIGEST -> R.string.problem_no_digest
+    Problem.NOT_STATED_SIGNER -> R.string.problem_not_stated_signer
+    Problem.INDEX_UNTRUSTED -> R.string.problem_index_untrusted
     Problem.DIGEST_MISMATCH -> R.string.problem_digest_mismatch
     Problem.DOWNLOAD_FAILED -> R.string.problem_download_failed
     Problem.TOO_LARGE -> R.string.problem_too_large

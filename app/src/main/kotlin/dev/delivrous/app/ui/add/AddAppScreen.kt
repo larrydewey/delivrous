@@ -48,6 +48,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.delivrous.app.R
+import dev.delivrous.core.model.SourceKind
 import dev.delivrous.app.ui.components.AppTile
 import dev.delivrous.app.ui.icons.LineIcons
 import dev.delivrous.app.ui.library.Step
@@ -75,7 +76,9 @@ fun AddAppScreen(viewModel: AddAppViewModel, onBack: () -> Unit, onDone: () -> U
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go),
             keyboardActions = KeyboardActions(onGo = { viewModel.lookUp() }),
         )
-        if (state.phase is AddPhase.Idle || state.phase is AddPhase.NotRecognised) {
+        // With a source to add, that is the one next step: no second button.
+        val phase = state.phase
+        if (phase is AddPhase.Idle || (phase is AddPhase.NotRecognised && phase.suggest == null)) {
             Button(
                 onClick = viewModel::lookUp,
                 enabled = state.link.isNotBlank(),
@@ -87,7 +90,7 @@ fun AddAppScreen(viewModel: AddAppViewModel, onBack: () -> Unit, onDone: () -> U
             when (val p = state.phase) {
                 AddPhase.Idle -> Unit
                 AddPhase.LookingUp -> Busy(stringResource(R.string.add_looking_up))
-                AddPhase.NotRecognised -> Message(LineIcons.Warning, c.bad, stringResource(R.string.add_not_recognised))
+                is AddPhase.NotRecognised -> NotRecognised(p, viewModel)
                 is AddPhase.Failed -> {
                     p.found?.let { Header(it, null) }
                     Message(LineIcons.Warning, c.bad, problemText(p.problem))
@@ -137,7 +140,12 @@ private fun sourceLine(phase: AddPhase): String? {
         is AddPhase.Choose -> phase.found
         else -> null
     } ?: return null
-    return stringResource(if (found.summary.isPrivate) R.string.add_source_line_private else R.string.add_source_line_public)
+    val source = found.ref.source
+    return when (source.kind) {
+        SourceKind.GNEIST -> stringResource(if (found.summary.isPrivate) R.string.add_source_line_private else R.string.add_source_line_public)
+        SourceKind.FDROID -> stringResource(R.string.add_source_line_repo, source.name)
+        else -> stringResource(if (found.summary.isPrivate) R.string.add_source_line_forge_private else R.string.add_source_line_forge, source.name)
+    }
 }
 
 @Composable
@@ -153,6 +161,29 @@ private fun Message(icon: ImageVector, tint: androidx.compose.ui.graphics.Color,
     Row(Modifier.padding(20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Icon(icon, contentDescription = null, tint = tint)
         Text(text, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+@Composable
+private fun NotRecognised(p: AddPhase.NotRecognised, viewModel: AddAppViewModel) {
+    val c = Tokens.colors
+    val known = p.suggest
+    if (known == null) {
+        Message(LineIcons.Warning, c.bad, stringResource(R.string.add_not_recognised))
+        return
+    }
+    Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.add_suggest_source, known.title), style = MaterialTheme.typography.bodyMedium)
+        if (p.failed) Text(stringResource(R.string.add_suggest_failed, known.title), style = MaterialTheme.typography.bodySmall, color = c.bad)
+        if (p.adding) {
+            Busy(stringResource(R.string.add_source_checking))
+        } else {
+            Button(
+                onClick = viewModel::addSuggestedSource,
+                colors = ButtonDefaults.buttonColors(containerColor = c.ember, contentColor = c.onEmber),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.add_suggest_action, known.title)) }
+        }
     }
 }
 
@@ -195,7 +226,11 @@ private fun Header(found: Found, ready: AddPhase.Ready?) {
                 if (ready != null && size != null) {
                     stringResource(R.string.add_version_line, r.versionName, Formatter.formatShortFileSize(context, size), androidVersion(ready.pkg.minSdk))
                 } else {
-                    stringResource(R.string.add_version_line_short, r.versionName, r.tag)
+                    if (r.tag.removePrefix("v").removePrefix("V") == r.versionName) {
+                        stringResource(R.string.add_version_only, r.versionName)
+                    } else {
+                        stringResource(R.string.add_version_line_short, r.versionName, r.tag)
+                    }
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = c.muted,
@@ -230,7 +265,11 @@ private fun Preview(p: AddPhase.Ready, installing: Pair<Float, Step>?, onInstall
                 stringResource(if (p.alreadyPinned) R.string.add_pinned_already else R.string.add_pinned_on_install, it.digest.shortFingerprint())
             },
         )
-        TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_detail))
+        when (p.found.ref.source.kind) {
+            SourceKind.FDROID -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked_index), stringResource(R.string.add_digest_checked_index_detail))
+            SourceKind.GNEIST -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_detail))
+            else -> TrustRow(LineIcons.Check, stringResource(R.string.add_digest_checked), stringResource(R.string.add_digest_checked_release))
+        }
         TrustRow(LineIcons.Apps, stringResource(R.string.add_build_picked), p.asset.name)
     }
     if (p.found.release.notes.isNotBlank()) {

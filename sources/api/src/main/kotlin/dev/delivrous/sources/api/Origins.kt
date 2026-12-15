@@ -30,11 +30,15 @@ object Origins {
 
     /** Whether [url] is on the forge at [origin]: same scheme, host and port. */
     fun sameOrigin(url: String, origin: String): Boolean {
-        val a = parseLenient(url) ?: return false
+        val a = of(url) ?: return false
         return a == parse(origin)
     }
 
-    private fun parseLenient(url: String): String? = try {
+    /** The host of an HTTPS address, lowercased, or null. */
+    fun hostOf(url: String): String? = of(url)?.removePrefix("https://")?.substringBefore(':')
+
+    /** The origin of a full HTTPS address, keeping nothing of its path, or null. */
+    fun of(url: String): String? = try {
         val uri = URI(url.trim())
         if (!uri.scheme.equals("https", ignoreCase = true) || uri.rawUserInfo != null) {
             null

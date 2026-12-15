@@ -1,11 +1,13 @@
 package dev.delivrous.app
 
 import android.app.Application
+import dev.delivrous.app.data.Adapters
 import dev.delivrous.app.data.Delivery
 import dev.delivrous.app.data.HostAllowlist
 import dev.delivrous.app.data.RoomLibraryRepository
 import dev.delivrous.app.data.SourcesRepository
 import dev.delivrous.app.data.deviceProfile
+import dev.delivrous.app.data.toModel
 import dev.delivrous.app.ui.library.LibraryRepository
 import dev.delivrous.auth.TokenInterceptor
 import dev.delivrous.auth.TokenVault
@@ -23,6 +25,10 @@ import dev.delivrous.engine.work.InstallPipeline
 import dev.delivrous.engine.work.UpdateChecker
 import dev.delivrous.engine.work.UpdateCheckerProvider
 import dev.delivrous.sources.api.SourceRegistry
+import dev.delivrous.sources.fdroid.FdroidAdapter
+import dev.delivrous.sources.forgejo.ForgejoAdapter
+import dev.delivrous.sources.github.GitHubAdapter
+import dev.delivrous.sources.gitlab.GitLabAdapter
 import dev.delivrous.sources.gneist.GneistAdapter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -43,25 +49,34 @@ class DelivrousApp : Application(), UpdateCheckerProvider {
     val installer by lazy { Installer(this) }
     val installedApps by lazy { InstalledApps(this) }
     val vault by lazy { TokenVault.create(this, scope) }
-    val hosts = HostAllowlist()
+    val hosts by lazy { HostAllowlist(hostsOf = { s -> registry.forKind(s.kind)?.hosts(s).orEmpty() }, scopeOf = { s -> registry.forKind(s.kind)?.tokenScope(s) }) }
 
     /**
      * Every request passes the host guard (only sources the user added, each
-     * redirect hop too), then gets a forge's read-only token if it is for
-     * that forge's API. Nothing is logged.
+     * redirect hop too), then gets a source's token if it is for that
+     * source's own API. Nothing is logged.
      */
     val http: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(60, TimeUnit.SECONDS)
             .addNetworkInterceptor(HostGuard(hosts::current))
-            .addNetworkInterceptor(TokenInterceptor(vault::tokenFor))
+            .addNetworkInterceptor(TokenInterceptor(hosts::tokenScopes, vault::tokenFor))
             .build()
     }
 
-    val gneist by lazy { GneistAdapter(http, vault) }
-    val registry by lazy { SourceRegistry(listOf(gneist)) }
-    val sources by lazy { SourcesRepository(database.sources(), database.apps(), gneist, vault, hosts) }
+    val adapters by lazy {
+        Adapters(
+            gneist = GneistAdapter(http, vault),
+            github = GitHubAdapter(http, vault),
+            forgejo = ForgejoAdapter(http),
+            gitlab = GitLabAdapter(http, vault),
+            fdroid = FdroidAdapter(http, File(noBackupFilesDir, "fdroid")),
+        )
+    }
+    val gneist get() = adapters.gneist
+    val registry by lazy { with(adapters) { SourceRegistry(listOf(gneist, github, forgejo, gitlab, fdroid)) } }
+    val sources by lazy { SourcesRepository(database.sources(), database.apps(), adapters, vault, hosts) }
 
     val delivery by lazy {
         val pipeline = InstallPipeline(Downloader(http), installer, File(noBackupFilesDir, "downloads")) { deviceProfile(this) }
@@ -79,7 +94,7 @@ class DelivrousApp : Application(), UpdateCheckerProvider {
     override fun onCreate() {
         super.onCreate()
         scope.launch {
-            database.sources().observeAll().collect { list -> hosts.setSources(list.map { it.baseUrl }) }
+            database.sources().observeAll().collect { list -> hosts.setSources(list.map { it.toModel() }) }
         }
         scope.launch {
             settings.settings.map { it.checkIntervalHours to it.unmeteredOnly }.distinctUntilChanged().collect { (hours, unmetered) ->
@@ -90,7 +105,7 @@ class DelivrousApp : Application(), UpdateCheckerProvider {
 
     override suspend fun runUpdateCheck(): CheckSummary {
         // The worker can start before the source list has loaded: load it first.
-        hosts.setSources(database.sources().all().map { it.baseUrl })
+        hosts.setSources(database.sources().all().map { it.toModel() })
         val checker = UpdateChecker(database.apps(), database.sources(), registry)
         return checker.checkAll(database.apps().observeAll().first())
     }

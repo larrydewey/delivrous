@@ -46,7 +46,8 @@ class Downloader(private val client: OkHttpClient) {
         val validator = File(target.path + ".part.etag")
         val limit = expectedSize ?: MAX_BYTES
         var have = if (part.exists()) part.length() else 0L
-        val builder = Request.Builder().url(url)
+        // Asks for the file itself: GitHub's API addresses for release files answer with JSON otherwise.
+        val builder = Request.Builder().url(url).header("Accept", "application/octet-stream")
         headers.forEach { (k, v) -> builder.header(k, v) }
         val etag = validator.takeIf { it.exists() }?.readText()
         if (have > 0 && etag != null) {

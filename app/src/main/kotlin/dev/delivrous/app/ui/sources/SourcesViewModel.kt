@@ -2,8 +2,10 @@ package dev.delivrous.app.ui.sources
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dev.delivrous.app.data.KnownSource
 import dev.delivrous.app.data.SourcesRepository
-import dev.delivrous.app.data.SourcesRepository.AddForge
+import dev.delivrous.app.data.SourcesRepository.AddSource
+import dev.delivrous.app.data.SourcesRepository.AddToken
 import dev.delivrous.app.data.SourcesRepository.Remove
 import dev.delivrous.app.data.toModel
 import dev.delivrous.auth.StoredToken
@@ -47,19 +49,49 @@ data class ForgeCard(
     val repos: List<RepoRow>,
 )
 
+/** A source other than a Gneist forge, as one row: how many apps come from it and whether a token is stored. */
+data class OtherRow(val source: SourceEntity, val apps: Int, val hasToken: Boolean)
+
 data class SourcesUiState(
     val forges: List<ForgeCard> = emptyList(),
-    val others: List<SourceEntity> = emptyList(),
+    val others: List<OtherRow> = emptyList(),
     val loaded: Boolean = false,
     val adding: AddingState? = null,
+    /** The other source whose details are open. */
+    val detail: SourceDetail? = null,
     /** A plain message to show once, as a string resource id with an optional count. */
     val message: Message? = null,
 )
 
 data class Message(val id: Int, val count: Int? = null)
 
-/** The add-forge dialog. */
-data class AddingState(val input: String = "", val busy: Boolean = false, val error: AddForge? = null)
+/** The kinds of source the add dialog offers, in its order. */
+enum class AddKind(val needsAddress: Boolean, val defaultAddress: String = "") {
+    GNEIST(true),
+    GITHUB(false),
+    CODEBERG(true, "codeberg.org"),
+    GITLAB(true, "gitlab.com"),
+    FDROID(false),
+    IZZY(false),
+    FDROID_OTHER(true),
+}
+
+/** The add-source dialog: first the kind, then an address if the kind needs one. */
+data class AddingState(
+    val kind: AddKind? = null,
+    val input: String = "",
+    val busy: Boolean = false,
+    val error: AddSource? = null,
+    /** An F-Droid-style repository whose key the user must compare before it is pinned. */
+    val confirm: AddSource.ConfirmKey? = null,
+)
+
+/** The details of one other source: its key or token, and removing it. */
+data class SourceDetail(
+    val sourceId: Long,
+    val busy: Boolean = false,
+    val tokenResult: AddToken? = null,
+)
 
 class SourcesViewModel(
     private val repo: SourcesRepository,
@@ -68,9 +100,10 @@ class SourcesViewModel(
 ) : ViewModel() {
     private val live = MutableStateFlow<Map<Long, Pair<ForgeStatus, List<AppSummary>>>>(emptyMap())
     private val adding = MutableStateFlow<AddingState?>(null)
+    private val detail = MutableStateFlow<SourceDetail?>(null)
     private val message = MutableStateFlow<Message?>(null)
 
-    val state: StateFlow<SourcesUiState> = combine(repo.all, repo.tokens, apps.observeAll(), live, combine(adding, message, ::Pair)) { sources, tokens, followed, l, (a, m) ->
+    val state: StateFlow<SourcesUiState> = combine(repo.all, repo.tokens, apps.observeAll(), live, combine(adding, detail, message, ::Triple)) { sources, tokens, followed, l, (a, d, m) ->
         val following = followed.map { it.sourceId to it.refPath }.toSet()
         SourcesUiState(
             forges = sources.filter { it.kind == SourceKind.GNEIST }.map { s ->
@@ -82,9 +115,12 @@ class SourcesViewModel(
                     repos = repos.map { RepoRow(it, (s.id to it.ref.path) in following) },
                 )
             },
-            others = sources.filter { it.kind != SourceKind.GNEIST },
+            others = sources.filter { it.kind != SourceKind.GNEIST }.map { s ->
+                OtherRow(s, followed.count { it.sourceId == s.id }, tokens.any { it.forge == s.baseUrl })
+            },
             loaded = true,
             adding = a,
+            detail = d?.takeIf { x -> sources.any { it.id == x.sourceId } },
             message = m,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SourcesUiState())
@@ -122,6 +158,11 @@ class SourcesViewModel(
         adding.value = AddingState()
     }
 
+    fun pickKind(kind: AddKind) {
+        adding.value = AddingState(kind = kind, input = kind.defaultAddress)
+        if (!kind.needsAddress) confirmAdding()
+    }
+
     fun setInput(text: String) = adding.update { it?.copy(input = text, error = null) }
 
     fun cancelAdding() {
@@ -129,12 +170,65 @@ class SourcesViewModel(
     }
 
     fun confirmAdding() {
-        val input = adding.value?.input ?: return
+        val a = adding.value ?: return
+        val kind = a.kind ?: return
         adding.update { it?.copy(busy = true, error = null) }
         viewModelScope.launch {
-            when (val r = repo.addGneist(input)) {
-                is AddForge.Added -> adding.value = null
-                else -> adding.update { it?.copy(busy = false, error = r) }
+            val r = when (kind) {
+                AddKind.GNEIST -> repo.addGneist(a.input)
+                AddKind.GITHUB -> repo.addGitHub()
+                AddKind.CODEBERG -> repo.addForgejo(a.input)
+                AddKind.GITLAB -> repo.addGitLab(a.input)
+                AddKind.FDROID -> repo.addKnown(KnownSource.FDROID)
+                AddKind.IZZY -> repo.addKnown(KnownSource.IZZY)
+                AddKind.FDROID_OTHER -> repo.addFdroid(a.input)
+            }
+            finishAdding(r)
+        }
+    }
+
+    /** Pins the key the user compared and adds the repository. */
+    fun confirmKey() {
+        val c = adding.value?.confirm ?: return
+        adding.update { it?.copy(busy = true) }
+        viewModelScope.launch { finishAdding(repo.addFdroid(c.address, c.found)) }
+    }
+
+    private fun finishAdding(r: AddSource) {
+        when (r) {
+            is AddSource.Added -> adding.value = null
+            is AddSource.ConfirmKey -> adding.update { it?.copy(busy = false, confirm = r) }
+            else -> adding.update { it?.copy(busy = false, error = r, confirm = null) }
+        }
+    }
+
+    fun openSource(row: OtherRow) {
+        detail.value = SourceDetail(row.source.id)
+    }
+
+    fun closeSource() {
+        detail.value = null
+    }
+
+    /** Checks and stores a pasted token. The text is not kept here: it goes straight to the check and the vault. */
+    fun saveToken(source: SourceEntity, pasted: String) {
+        if (detail.value == null) return
+        detail.update { it?.copy(busy = true, tokenResult = null) }
+        viewModelScope.launch {
+            val r = repo.addPastedToken(source, pasted)
+            detail.update { it?.copy(busy = false, tokenResult = r) }
+        }
+    }
+
+    fun removeToken(source: SourceEntity) {
+        viewModelScope.launch { repo.removeToken(source.baseUrl) }
+    }
+
+    fun removeSource(source: SourceEntity) {
+        viewModelScope.launch {
+            when (val r = repo.remove(source)) {
+                Remove.Removed -> detail.value = null
+                is Remove.InUse -> message.value = Message(dev.delivrous.app.R.plurals.sources_in_use, r.apps)
             }
         }
     }

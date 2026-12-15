@@ -1,0 +1,8 @@
+{
+ "id": 747995,
+ "name": "WaveUp",
+ "path_with_namespace": "juanitobananas/wave-up",
+ "description": "Android app that turns the display on when you wave over the proximity sensor.",
+ "visibility": "public",
+ "web_url": "https://gitlab.com/juanitobananas/wave-up"
+}
