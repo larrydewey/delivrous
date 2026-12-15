@@ -187,6 +187,11 @@ class Delivery(
     private val _queue = MutableStateFlow(QueueState())
     val queue: StateFlow<QueueState> = _queue
 
+    /** Shows a notice again, for example the signer stop from the updates queue. */
+    fun show(n: Notice) {
+        _notices.tryEmit(n)
+    }
+
     // ---- Adding an app -------------------------------------------------------------------
 
     sealed interface Resolve {
@@ -267,18 +272,21 @@ class Delivery(
 
     /** Puts an app at the end of the queue, unless it is already in it. */
     fun update(packageName: String) {
-        scope.launch {
-            val app = db.apps().get(packageName) ?: return@launch
-            queueLock.withLock {
-                val q = _queue.value
-                if (q.running?.packageName == packageName || q.waiting.any { it.packageName == packageName }) return@withLock
-                _queue.value = q.copy(
-                    waiting = q.waiting + Waiting(packageName, app.name, app.latestVersionName),
-                    needsYou = q.needsYou.filterNot { it.packageName == packageName },
-                )
-            }
-            kick()
+        scope.launch { enqueue(packageName) }
+    }
+
+    /** As [update], returning once the app is in the queue. */
+    suspend fun enqueue(packageName: String) {
+        val app = db.apps().get(packageName) ?: return
+        queueLock.withLock {
+            val q = _queue.value
+            if (q.running?.packageName == packageName || q.waiting.any { it.packageName == packageName }) return@withLock
+            _queue.value = q.copy(
+                waiting = q.waiting + Waiting(packageName, app.name, app.latestVersionName),
+                needsYou = q.needsYou.filterNot { it.packageName == packageName },
+            )
         }
+        kick()
     }
 
     /** Takes an app out of the queue before it starts. */

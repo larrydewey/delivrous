@@ -11,12 +11,13 @@ import kotlinx.coroutines.flow.stateIn
 data class LibraryUiState(
     val updating: List<LibraryApp> = emptyList(),
     val ready: List<LibraryApp> = emptyList(),
+    val notInstalled: List<LibraryApp> = emptyList(),
     val upToDate: List<LibraryApp> = emptyList(),
     val lastCheckedAtMs: Long? = null,
     val query: String = "",
     val searching: Boolean = false,
 ) {
-    val isEmpty: Boolean get() = updating.isEmpty() && ready.isEmpty() && upToDate.isEmpty()
+    val isEmpty: Boolean get() = updating.isEmpty() && ready.isEmpty() && notInstalled.isEmpty() && upToDate.isEmpty()
 }
 
 class LibraryViewModel(private val repo: LibraryRepository) : ViewModel() {
@@ -28,6 +29,7 @@ class LibraryViewModel(private val repo: LibraryRepository) : ViewModel() {
         LibraryUiState(
             updating = shown.filter { it.status is AppStatus.Updating },
             ready = shown.filter { it.status == AppStatus.UpdateReady },
+            notInstalled = shown.filter { it.status == AppStatus.NotInstalled },
             upToDate = shown.filter { it.status == AppStatus.UpToDate },
             lastCheckedAtMs = checked,
             query = q,

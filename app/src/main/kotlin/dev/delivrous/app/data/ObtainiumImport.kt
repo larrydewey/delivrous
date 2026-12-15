@@ -66,6 +66,9 @@ sealed interface ObtainiumMapping {
 
         /** A self-hosted Forgejo or GitLab, or an F-Droid repository whose key Delivrous doesn't know: the user adds it first. */
         ADD_SOURCE_FIRST,
+
+        /** Obtainium installed it, but the export (perhaps an old one) doesn't list it. */
+        NOT_IN_EXPORT,
     }
 }
 
@@ -107,7 +110,7 @@ object ObtainiumImport {
     /** Parses an `obtainium://app/<json>` or `obtainium://apps/<json>` link's payload. */
     fun parseLink(link: String): List<ObtainiumApp>? {
         val m = Regex("""^obtainium://(app|apps)/(.+)$""", RegexOption.DOT_MATCHES_ALL).find(link.trim()) ?: return null
-        val payload = java.net.URLDecoder.decode(m.groupValues[2].replace("+", "%2B"), Charsets.UTF_8)
+        val payload = java.net.URLDecoder.decode(m.groupValues[2].replace("+", "%2B"), "UTF-8")
         return runCatching {
             when (m.groupValues[1]) {
                 "app" -> parse("[$payload]")
@@ -119,7 +122,7 @@ object ObtainiumImport {
     /** The web address in an `obtainium://add/<url>` link, for the add screen. */
     fun addLink(link: String): String? {
         val m = Regex("""^obtainium://add/(.+)$""").find(link.trim()) ?: return null
-        return java.net.URLDecoder.decode(m.groupValues[1].replace("+", "%2B"), Charsets.UTF_8).takeIf { it.startsWith("https://") }
+        return java.net.URLDecoder.decode(m.groupValues[1].replace("+", "%2B"), "UTF-8").takeIf { it.startsWith("https://") }
     }
 
     private fun app(o: JsonObject): ObtainiumApp? {

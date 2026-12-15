@@ -57,5 +57,13 @@ object LineIcons {
     val Lock = icon("lock", rect(5f, 11f, 14f, 9f, 2f), "M8 11V8a4 4 0 0 1 8 0v3")
     val Check = icon("check", "M5 12.5l4.5 4.5L19 7")
     val Shield = icon("shield", "M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z", "M9 12l2 2 4-4")
+    val More = icon("more", circle(12f, 5f, 0.9f), circle(12f, 12f, 0.9f), circle(12f, 19f, 0.9f))
+    val Pause = icon("pause", "M9 6v12M15 6v12")
+    val Play = icon("play", "M8 5.5v13l10-6.5z")
+    val Up = icon("up", "M6 15l6-6 6 6")
+    val Down = icon("down", "M6 9l6 6 6-6")
+    val Digest = icon("digest", rect(4f, 4f, 16f, 16f, 3f), "M8 12l3 3 5-6")
+    val Source = icon("source", "M4 7h16M4 12h16M4 17h10")
+    val Info = icon("info", circle(12f, 12f, 9f), "M12 11v5M12 8v.5")
     val Warning = icon("warning", "M12 4l9 16H3z", "M12 10v4M12 17v.5")
 }

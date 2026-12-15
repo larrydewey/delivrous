@@ -8,6 +8,9 @@ sealed interface AppStatus {
 
     data object UpdateReady : AppStatus
 
+    /** Followed (for example restored from a backup) but not on this phone yet. */
+    data object NotInstalled : AppStatus
+
     /** An update in progress: [progress] from 0 to 1 across download, checks and install. */
     data class Updating(val progress: Float, val step: Step) : AppStatus
 }

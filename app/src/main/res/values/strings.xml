@@ -49,8 +49,6 @@
     <string name="step_checking_signer">Checking signer · same key as installed</string>
     <string name="step_installing">Installing</string>
 
-    <string name="placeholder_updates">The updates queue arrives in a later build.</string>
-    <string name="placeholder_settings">Settings arrive in a later build.</string>
     <!-- Sources -->
     <string name="sources_title">Sources</string>
     <string name="sources_add">Add source</string>

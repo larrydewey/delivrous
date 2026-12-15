@@ -71,5 +71,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
 
     suspend fun setTutorialDone(value: Boolean) = store.edit { it[Keys.tutorial] = value }
 
+    /** For "Show tutorial again": the tips come back too. */
+    suspend fun resetTips() = store.edit { it.remove(Keys.tips) }
+
     suspend fun dismissTip(tip: Tip) = store.edit { it[Keys.tips] = it[Keys.tips].orEmpty() + tip.name }
 }
