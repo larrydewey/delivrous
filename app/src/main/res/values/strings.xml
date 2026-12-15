@@ -242,6 +242,7 @@
     <string name="problem_tampered">A file changed after it was checked. Nothing was installed.</string>
     <string name="problem_android_cancelled">The install was cancelled.</string>
     <string name="problem_android_blocked">Android blocked the install. Check that Delivrous may install apps.</string>
+    <string name="problem_android_downgrade">Android won\'t put an older version over a newer one for this app. Going back means uninstalling it first, which deletes its data.</string>
     <string name="problem_android_conflict">Android refused the install: it conflicts with the copy on this phone.</string>
     <string name="problem_android_storage">There isn\'t enough space on this phone.</string>
     <string name="problem_android_failed">Android couldn\'t install the app.</string>

@@ -68,7 +68,8 @@ class UpdateChecker(
             return normalise(latest) != normalise(installed)
         }
 
-        private fun normalise(v: String) = v.trim().removePrefix("v").removePrefix("V")
+        /** A version as written in a tag or a manifest, without a leading "v". */
+        fun normalise(v: String) = v.trim().removePrefix("v").removePrefix("V")
     }
 }
 
